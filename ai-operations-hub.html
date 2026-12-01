@@ -1,86 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AI Operations Hub — multi-agent orchestration, knowledge-base RAG, sales qualification, and human-reviewed escalation.">
-<meta name="theme-color" content="#090912">
-<title>AI Operations Hub | Alyyan Ahmed</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ai-operations-hub.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Operations Hub | Portfolio · Alyyan Ahmed</title>
+  <meta name="description" content="AI Operations Hub: a multi-agent workflow system that routes requests to support, sales and escalation agents, grounds answers in company documents, and escalates sensitive cases for human review.">
+  <meta name="theme-color" content="#F6F3EE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2316191D%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-family=%22Segoe UI,Arial%22 font-size=%2226%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EAA%3C/text%3E%3C/svg%3E">
+  <meta property="og:image" content="assets/project-previews/ai-operations-dashboard.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/project-page.css">
 </head>
-<body>
-<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grain"></div>
-<nav class="hub-nav">
-  <a class="back-link" href="index.html">↖ <span>PORTFOLIO</span></a>
-  <a class="nav-brand" href="#top">AIOPS <i>·</i> HUB <small>/ 03</small></a>
-  <div class="nav-actions">
-    <div class="projects-menu">
-      <button class="projects-toggle" type="button" aria-expanded="false">OTHER PROJECTS <span>⌄</span></button>
-      <div class="projects-dropdown">
-        <a href="restaurant-ai.html">Restaurant Voice Agent <span>↗</span></a>
-        <a href="ai-voice-receptionist.html">AI Voice Receptionist <span>↗</span></a>
-            <a href="dineflow-whatsapp-ai.html">DineFlow AI <span>↗</span></a>
-            <a href="leadops-ai.html">LeadOps AI 2.0 <span>↗</span></a>
-        <a href="ai-operations-hub.html">AI Operations Hub <span>↗</span></a>
+
+<body id="top" class="case">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="glass-nav" aria-label="AI Operations Hub portfolio">
+    <a class="nav-brand nav-back" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span class="brand-name">Portfolio</span></a>
+    <nav aria-label="Page sections">
+      <ul class="nav-links">
+        <li><a href="#walkthrough" data-nav-link>Walkthrough</a></li>
+        <li><a href="#agents" data-nav-link>Agents</a></li>
+        <li><a href="#orchestration" data-nav-link>Orchestration</a></li>
+        <li><a href="#stack" data-nav-link>Stack</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <div class="proj-menu" data-proj-menu><button class="proj-menu-btn" type="button" aria-expanded="false" aria-haspopup="true">Projects <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="proj-menu-list" hidden></div></div>
+      <a class="btn btn-ghost nav-gh" href="https://github.com/AlyyanAhmed21/ai-operations-hub" target="_blank" rel="noopener" aria-label="AI Operations Hub on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="nav-sheet" aria-expanded="false" aria-label="Open menu"><span class="bars" aria-hidden="true"></span><span class="label">Menu</span></button>
+    </div>
+  </header>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <ul>
+      <li><a href="#walkthrough" data-nav-link>Walkthrough</a></li>
+      <li><a href="#agents" data-nav-link>Agents</a></li>
+      <li><a href="#orchestration" data-nav-link>Orchestration</a></li>
+      <li><a href="#stack" data-nav-link>Stack</a></li>
+    </ul>
+    <div class="sheet-projects" data-sheet-projects></div>
+    <div class="sheet-cv">
+      <a class="primary" href="https://github.com/AlyyanAhmed21/ai-operations-hub" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
+      <a href="index.html#contact"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Contact</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="cs-hero" aria-labelledby="title">
+      <span class="cs-aurora" aria-hidden="true"></span>
+      <div class="wrap cs-hero-grid even">
+        <div class="cs-hero-copy">
+          <p class="cs-label">Portfolio · Multi-agent automation · 2026</p>
+          <h1 class="cs-title long" id="title">AI Operations <span>Hub</span></h1>
+          <p class="cs-lead">Routes each business request to a <b>specialised agent</b>, grounds answers in <b>company documents</b>, and escalates sensitive cases for <b>human review</b>.</p>
+          <ul class="highlights" role="list">
+            <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>LangGraph agent routing</li>
+            <li><i class="fa-solid fa-file-lines" aria-hidden="true"></i>RAG over uploaded PDFs</li>
+            <li><i class="fa-solid fa-filter-circle-dollar" aria-hidden="true"></i>Sales lead qualification</li>
+            <li><i class="fa-solid fa-user-check" aria-hidden="true"></i>Human review on escalation</li>
+          </ul>
+          <div class="cs-actions">
+            <a class="btn btn-primary" href="#walkthrough"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch walkthrough</a>
+            <a class="btn btn-ghost" href="https://github.com/AlyyanAhmed21/ai-operations-hub" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Source</a>
+          </div>
+          <p class="cs-meta"><span class="dot" aria-hidden="true"></span>Demo system · local demo UI</p>
+        </div>
+        <div class="hero-visual" data-tilt>
+          <button class="zoom plate tilted" type="button" data-lightbox="assets/project-previews/ai-operations-dashboard.png" data-title="AI Operations Hub · system dashboard">
+            <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>AI Ops · System overview</span></span>
+            <img src="assets/project-previews/ai-operations-dashboard.png" width="1715" height="788" fetchpriority="high" alt="AI Operations Hub dashboard showing system overview, active agents, an action-required queue and the system trace">
+            <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+          </button>
+          <span class="float-chip" style="left:-22px; top:-46px"><i class="fa-solid fa-route" aria-hidden="true"></i> Multi-agent routing</span>
+          <span class="float-chip b" style="right:-10px; bottom:-20px"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Human review</span>
+        </div>
       </div>
-    </div>
-    <a class="github-icon" href="https://github.com/AlyyanAhmed21/ai-operations-hub" target="_blank" rel="noopener noreferrer" aria-label="Open AI Operations Hub GitHub repository" title="View GitHub repository">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.28-2.6 5.23-5.08 5.5.4.35.75 1.02.75 2.06v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
-    </a>
-  </div>
-</nav>
-<main id="top">
-<section class="hero shell">
-  <div class="hero-copy reveal">
-    <div class="eyebrow"><span></span> MULTI-AGENT AUTOMATION / RAG / HUMAN REVIEW</div>
-    <p class="kicker">SYSTEM 03 — INTELLIGENT OPERATIONS</p>
-    <h1>AI Operations<br><em>Hub.</em></h1>
-    <p class="lead">A multi-agent workflow system that routes business requests to specialized agents, grounds support answers in company documents, qualifies sales leads, and escalates sensitive cases for human review.</p>
-    <div class="hero-tags"><span>FASTAPI</span><span>LANGGRAPH</span><span>RAG</span><span>MAKE.COM</span><span>DISCORD</span></div>
-    <div class="hero-links"><a class="button primary" href="#walkthrough">WATCH WALKTHROUGH <b>↘</b></a><a class="button secondary" href="https://github.com/AlyyanAhmed21/ai-operations-hub" target="_blank" rel="noopener noreferrer">VIEW SOURCE ↗</a></div>
-  </div>
-  <div class="hero-visual reveal">
-    <div class="visual-frame">
-      <div class="frame-top"><span><i></i><i></i><i></i></span><b>AI OPS / SYSTEM OVERVIEW</b><small>LOCAL DEMO UI</small></div>
-      <img src="assets/project-previews/ai-operations-dashboard.png" alt="AI Operations Hub dark dashboard showing system overview, active agents, action-required queue, and system trace">
-      <div class="frame-caption"><span>01 / SYSTEM DASHBOARD</span><span>ROUTING STATUS · AGENT ACTIVITY</span></div>
-    </div>
-    <div class="floating-chip chip-a"><span class="chip-dot purple"></span> MULTI-AGENT ROUTING</div>
-    <div class="floating-chip chip-b"><span class="chip-dot lime"></span> HUMAN REVIEW</div>
-  </div>
-</section>
-<section class="walkthrough shell reveal" id="walkthrough">
-  <div class="section-label">06 / FULL WALKTHROUGH</div><div class="section-heading"><h2>See the system<br><em>in motion.</em></h2><p>The end-to-end demo brings the interface, workflow, and specialized agent paths together.</p></div>
-  <div class="video-shell main-video"><div class="video-label">FULL PROJECT WALKTHROUGH · AUTOPLAY ON VIEW</div><iframe class="yt-autoplay" data-video-id="XBife3BNK9w" src="https://www.youtube-nocookie.com/embed/XBife3BNK9w?enablejsapi=1&autoplay=0&mute=1&controls=1&playsinline=1&rel=0" title="AI Operations Hub — Full Project Walkthrough" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
-  <p class="video-note">Videos start muted when they enter the viewing area and pause when scrolled out of view. Use the player controls to enable sound.</p>
-</section>
+    </section>
 
-<section class="overview shell reveal">
-  <div class="section-label">01 / SYSTEM OVERVIEW</div><div class="overview-grid">
-    <h2>One interface.<br><em>Specialized workflows.</em></h2>
-    <p>The hub brings support, sales, and escalation paths into one workflow. Each route is designed around a different business task, with document retrieval where knowledge is needed and human review where automation should stop.</p>
-  </div>
-</section>
-<section class="workflow-section shell reveal">
-  <div class="section-label">02 / ORCHESTRATION LAYER</div>
-  <div class="section-heading"><h2>From request<br>to <em>action.</em></h2><p>Make.com connects incoming events to downstream actions and integrations. The workflow below shows the routing branches used in the demo.</p></div>
-  <figure class="workflow-image"><img src="assets/project-previews/ai-operations-workflow.png" alt="Make.com scenario showing a webhook connected to a router and sales, escalation, and approval branches"><figcaption><span>WORKFLOW MAP</span><span>WEBHOOK → ROUTER → SPECIALIZED ROUTES</span></figcaption></figure>
-</section>
-<section class="feature-section shell" id="rag">
-  <div class="feature-copy reveal"><div class="section-label">03 / KNOWLEDGE RETRIEVAL</div><h2>Answers grounded<br>in <em>your documents.</em></h2><p>The support path uses retrieval-augmented generation to find relevant context in an uploaded knowledge base and use it to answer questions. When the source document doesn't contain the answer, the system can avoid inventing policy details.</p><div class="pills"><span>DOCUMENT INGESTION</span><span>VECTOR RETRIEVAL</span><span>GROUNDED ANSWERS</span></div></div>
-  <div class="feature-media reveal"><div class="video-shell"><div class="video-label">FEATURE DEMO / RAG</div><iframe class="yt-autoplay" data-video-id="DL5ohlPOWN8" src="https://www.youtube-nocookie.com/embed/DL5ohlPOWN8?enablejsapi=1&autoplay=0&mute=1&controls=1&playsinline=1&rel=0" title="AI Operations Hub — RAG Demo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
-</section>
-<section class="feature-section reverse shell" id="sales">
-  <div class="feature-copy reveal"><div class="section-label">04 / SALES AGENT</div><h2>Turn inquiries<br>into <em>qualified leads.</em></h2><p>The sales path extracts the prospect's company size, support volume, need, budget, and timeline, then produces a concise qualification summary and triggers a downstream notification workflow.</p><div class="pills"><span>LEAD ANALYSIS</span><span>QUALIFICATION</span><span>DISCORD NOTIFICATION</span></div></div>
-  <div class="feature-media reveal"><div class="video-shell"><div class="video-label">FEATURE DEMO / SALES</div><iframe class="yt-autoplay" data-video-id="DLM6GwrOgHY" src="https://www.youtube-nocookie.com/embed/DLM6GwrOgHY?enablejsapi=1&autoplay=0&mute=1&controls=1&playsinline=1&rel=0" title="AI Operations Hub — Sales Agent Demo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
-</section>
-<section class="feature-section shell" id="escalation">
-  <div class="feature-copy reveal"><div class="section-label">05 / HUMAN-IN-THE-LOOP</div><h2>Know when to<br><em>escalate.</em></h2><p>When a case is sensitive, unresolved, or emotionally charged, the escalation path can prepare a summary and draft response for human review rather than treating it like a routine support request.</p><div class="pills"><span>CASE ROUTING</span><span>RESPONSE DRAFTING</span><span>HUMAN REVIEW</span></div></div>
-  <div class="feature-media reveal"><div class="video-shell"><div class="video-label">FEATURE DEMO / ESCALATION</div><iframe class="yt-autoplay" data-video-id="NJ1mViVJRT0" src="https://www.youtube-nocookie.com/embed/NJ1mViVJRT0?enablejsapi=1&autoplay=0&mute=1&controls=1&playsinline=1&rel=0" title="AI Operations Hub — Escalation Agent Demo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
-</section>
+    <!-- WHAT IT DOES -->
+    <section class="cs-section tight" aria-labelledby="what">
+      <div class="wrap">
+        <h2 class="sr-only" id="what">What it does</h2>
+        <ul class="features reveal" role="list">
+          <li><i class="fa-solid fa-route" aria-hidden="true"></i><b>Router</b><span>LangGraph sends each request down the right path</span></li>
+          <li class="key"><i class="fa-solid fa-book-open" aria-hidden="true"></i><b>Support agent</b><span>Answers from uploaded PDFs with citations</span></li>
+          <li><i class="fa-solid fa-chart-line" aria-hidden="true"></i><b>Sales agent</b><span>Extracts size, volume, need, budget, timeline</span></li>
+          <li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><b>Escalation agent</b><span>Drafts a summary and reply for a human</span></li>
+          <li><i class="fa-solid fa-bolt" aria-hidden="true"></i><b>Make.com + Discord</b><span>Approvals and notifications downstream</span></li>
+        </ul>
+      </div>
+    </section>
 
-<section class="closing shell reveal"><div><div class="section-label">SYSTEM 03 / COMPLETE</div><h2>Automate the routine.<br><em>Escalate the important.</em></h2><p>Explore the implementation and source code on GitHub.</p></div><div class="closing-actions"><a class="button primary" href="https://github.com/AlyyanAhmed21/ai-operations-hub" target="_blank" rel="noopener noreferrer">VIEW GITHUB REPOSITORY ↗</a><a class="button secondary" href="index.html#contact">CONTACT ME ↗</a></div></section>
-</main>
-<footer><span>ALYYAN AHMED</span><span>AI OPERATIONS HUB / 2026</span><a href="index.html">MAIN PORTFOLIO ↗</a></footer>
-<script src="ai-operations-hub.js"></script>
-</body></html>
+    <!-- WALKTHROUGH -->
+    <section class="cs-section" id="walkthrough" aria-labelledby="wt-title">
+      <div class="wrap">
+        <div class="cs-head reveal">
+          <p class="cs-label"><span>01</span> Walkthrough</p>
+          <h2 id="wt-title">The system, end to end.</h2>
+        </div>
+        <figure class="video reveal">
+          <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Full project walkthrough</span></span>
+          <div class="video-frame"><iframe class="yt" data-autoplay src="https://www.youtube-nocookie.com/embed/XBife3BNK9w?enablejsapi=1&amp;mute=1&amp;controls=1&amp;playsinline=1&amp;rel=0" title="AI Operations Hub: full project walkthrough" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        </figure>
+        <p class="video-note">Plays muted while in view and pauses when you scroll away. Use the player controls for sound.</p>
+      </div>
+    </section>
+
+    <!-- AGENT PATHS (tabs) -->
+    <section class="cs-section band-soft" id="agents" aria-labelledby="ag-title">
+      <div class="wrap">
+        <div class="cs-head reveal">
+          <p class="cs-label"><span>02</span> Agent paths</p>
+          <h2 id="ag-title">Three agents. One router.</h2>
+        </div>
+        <div data-tabs class="reveal">
+          <div class="seg-tabs" role="tablist" aria-label="Agent paths">
+            <button role="tab" id="t-rag" aria-controls="p-rag" aria-selected="true"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Knowledge (RAG)</button>
+            <button role="tab" id="t-sales" aria-controls="p-sales" aria-selected="false" tabindex="-1"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Sales</button>
+            <button role="tab" id="t-esc" aria-controls="p-esc" aria-selected="false" tabindex="-1"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Escalation</button>
+          </div>
+          <div class="tab-panel split" id="p-rag" role="tabpanel" aria-labelledby="t-rag">
+            <div>
+              <p class="cs-label">Knowledge retrieval</p>
+              <h3>Answers grounded in your documents.</h3>
+              <p>The support path retrieves context from an uploaded knowledge base and answers from it. When the source doesn't contain the answer, it avoids inventing policy details.</p>
+              <ul class="chips" role="list"><li class="chip accent">Document ingestion</li><li class="chip">Vector retrieval</li><li class="chip">ChromaDB</li><li class="chip">Cited answers</li></ul>
+            </div>
+            <figure class="video"><span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Feature demo · RAG</span></span><div class="video-frame"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/DL5ohlPOWN8?enablejsapi=1&amp;controls=1&amp;playsinline=1&amp;rel=0" title="AI Operations Hub: RAG demo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></figure>
+          </div>
+          <div class="tab-panel split" id="p-sales" role="tabpanel" aria-labelledby="t-sales" hidden>
+            <div>
+              <p class="cs-label">Sales agent</p>
+              <h3>Turn inquiries into qualified leads.</h3>
+              <p>Extracts company size, support volume, need, budget and timeline, writes a concise qualification summary, and triggers a downstream notification.</p>
+              <ul class="chips" role="list"><li class="chip accent">Lead analysis</li><li class="chip">Qualification summary</li><li class="chip">Discord notification</li></ul>
+            </div>
+            <figure class="video"><span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Feature demo · Sales</span></span><div class="video-frame"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/DLM6GwrOgHY?enablejsapi=1&amp;controls=1&amp;playsinline=1&amp;rel=0" title="AI Operations Hub: sales agent demo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></figure>
+          </div>
+          <div class="tab-panel split" id="p-esc" role="tabpanel" aria-labelledby="t-esc" hidden>
+            <div>
+              <p class="cs-label">Human-in-the-loop</p>
+              <h3>Know when to escalate.</h3>
+              <p>Sensitive, unresolved or emotionally charged cases get a summary and a draft response prepared for a person, instead of being handled like routine support.</p>
+              <ul class="chips" role="list"><li class="chip accent">Case routing</li><li class="chip">Response drafting</li><li class="chip">Human approval</li></ul>
+            </div>
+            <figure class="video"><span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Feature demo · Escalation</span></span><div class="video-frame"><iframe class="yt" src="https://www.youtube-nocookie.com/embed/NJ1mViVJRT0?enablejsapi=1&amp;controls=1&amp;playsinline=1&amp;rel=0" title="AI Operations Hub: escalation agent demo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORCHESTRATION -->
+    <section class="cs-section" id="orchestration" aria-labelledby="or-title">
+      <div class="wrap">
+        <div class="cs-head reveal">
+          <p class="cs-label"><span>03</span> Orchestration</p>
+          <h2 id="or-title">From request to action.</h2>
+        </div>
+        <ol class="node-flow reveal" role="list" aria-label="Request flow">
+          <li><div class="node"><span class="ico" aria-hidden="true"><i class="fa-solid fa-inbox"></i></span><b>Request</b><small>Support, sales or escalation</small></div><span class="link" aria-hidden="true"></span></li>
+          <li><div class="node key"><span class="ico" aria-hidden="true"><i class="fa-solid fa-route"></i></span><b>LangGraph router</b><small>Classifies and routes</small></div><span class="link" aria-hidden="true"></span></li>
+          <li><div class="node"><span class="ico" aria-hidden="true"><i class="fa-solid fa-robot"></i></span><b>Specialised agent</b><small>RAG · sales · escalation</small></div><span class="link" aria-hidden="true"></span></li>
+          <li><div class="node"><span class="ico" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span><b>Make.com</b><small>Webhook → router → branches</small></div><span class="link" aria-hidden="true"></span></li>
+          <li><div class="node"><span class="ico" aria-hidden="true"><i class="fa-brands fa-discord"></i></span><b>Discord</b><small>Human approval · alerts</small></div></li>
+        </ol>
+        <figure class="media reveal" style="margin-top:28px">
+          <button class="zoom diagram-plate" type="button" data-lightbox="assets/project-previews/ai-operations-workflow.png" data-title="Make.com scenario" data-diagram>
+            <img src="assets/project-previews/ai-operations-workflow.png" width="1043" height="578" loading="lazy" alt="Make.com scenario: a webhook connected to a router with sales, escalation and approval branches">
+            <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+          </button>
+          <figcaption><strong>Make.com scenario:</strong> the webhook feeds a router whose branches handle sales, escalation and approval actions used in the demo.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- STACK + CONTACT -->
+    <section class="cs-section band" id="stack" aria-labelledby="st-title">
+      <div class="wrap">
+        <div class="cs-head reveal">
+          <p class="cs-label"><span>04</span> Stack</p>
+          <h2 id="st-title">Automate the routine. Escalate the important.</h2>
+        </div>
+        <ul class="stack-row cols-5 reveal" role="list">
+          <li><small>API</small><b>FastAPI</b></li>
+          <li><small>Agents</small><b>LangGraph</b></li>
+          <li><small>Retrieval</small><b>RAG · ChromaDB</b></li>
+          <li><small>Automation</small><b>Make.com</b></li>
+          <li><small>Review</small><b>Discord</b></li>
+        </ul>
+        <div class="contact-band reveal" style="margin-top:40px">
+          <div>
+            <h2>Want a system like this?</h2>
+            <p>Agent routing, document-grounded support and human-in-the-loop automation. Happy to walk through the code.</p>
+            <div class="cs-actions"><a class="btn btn-primary" href="https://github.com/AlyyanAhmed21/ai-operations-hub" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a><a class="text-link" href="restaurant-ai.html">Next: Restaurant Voice Agent <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+          </div>
+          <ul class="contact-links" role="list">
+            <li><a href="mailto:alyyanawan19@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i> alyyanawan19@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/alyyan-ahmed-048268363/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a></li>
+            <li><a href="index.html#contact"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> CV &amp; contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Alyyan Ahmed · AI Operations Hub</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#projects">All projects</a></li>
+        <li><a href="assets/Alyyan_Ahmed_Resume.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li><a href="#top">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/backdrop.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/project.js" defer></script>
+</body>
+</html>

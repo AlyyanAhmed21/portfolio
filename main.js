@@ -48,6 +48,46 @@
   }
 
   /* =================================================================
+     3D surfaces: cards tilt toward the pointer with a moving glare
+     ================================================================= */
+  function initTilt3D() {
+    if (!window.SiteFX) return;
+    document.querySelectorAll('.job-card, .cap-panel, .contact-card').forEach(el => SiteFX.tilt(el, 5));
+    document.querySelectorAll('.cap-tabs [role="tab"], .focus li, .pipeline li').forEach(el => SiteFX.tilt(el, 10));
+  }
+
+  /* =================================================================
+     Magnetic buttons: pulled gently toward the cursor (shared SiteFX)
+     ================================================================= */
+  function initMagnetic() {
+    if (!window.SiteFX) return;
+    document.querySelectorAll('.hero-actions .btn, .car-btn, .filter').forEach(el => SiteFX.magnetic(el));
+  }
+
+  /* =================================================================
+     Hero 3D type: extrusion leans away from the cursor, copy tilts in space
+     ================================================================= */
+  function initHero3D() {
+    const hero = document.getElementById('hero');
+    const copy = hero && hero.querySelector('.hero-copy');
+    if (!hero || !copy || reduceMotion || !finePointer) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const tick = () => {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      copy.style.setProperty('--hx', cx.toFixed(3));
+      copy.style.setProperty('--hy', cy.toFixed(3));
+      raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001) ? requestAnimationFrame(tick) : 0;
+    };
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
+  }
+
+  /* =================================================================
      SKILLS: capability map
      ================================================================= */
   function initCapabilityMap() {
@@ -226,7 +266,7 @@
     requestAnimationFrame(() => { go(0, false); update(); });
   }
 
-  const run = () => { initCrosshair(); initTilt(); initCapabilityMap(); initCarousel(); };
+  const run = () => { initCrosshair(); initTilt(); initTilt3D(); initMagnetic(); initHero3D(); initCapabilityMap(); initCarousel(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();

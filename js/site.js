@@ -134,7 +134,94 @@
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
   }
 
-  const run = () => { initNavSheet(); initActiveSection(); initReveal(); initLightbox(); initYear(); };
+  /* ---------- Projects dropdown (nav) + matching list in the mobile sheet ---------- */
+  const PROJECTS = [
+    { href: 'leadops-ai.html', name: 'LeadOps AI 2.0', sub: 'AI lead qualification', icon: 'fa-wand-magic-sparkles' },
+    { href: 'ai-operations-hub.html', name: 'AI Operations Hub', sub: 'Multi-agent · RAG', icon: 'fa-diagram-project' },
+    { href: 'restaurant-ai.html', name: 'Restaurant Voice Agent', sub: 'Voice + WhatsApp · MCP', icon: 'fa-utensils' },
+    { href: 'dineflow-whatsapp-ai.html', name: 'DineFlow AI', sub: 'WhatsApp ordering', icon: 'fa-comments' },
+    { href: 'ai-voice-receptionist.html', name: 'AI Voice Receptionist', sub: 'Voice agent · tool calling', icon: 'fa-microphone-lines' }
+  ];
+  function initProjectsMenu() {
+    const here = location.pathname.split('/').pop() || 'index.html';
+    const item = p => `<a href="${p.href}"${p.href === here ? ' aria-current="page"' : ''}><span class="pm-ico" aria-hidden="true"><i class="fa-solid ${p.icon}"></i></span><span>${p.name}<small>${p.sub}</small></span></a>`;
+
+    document.querySelectorAll('[data-proj-menu]').forEach(menu => {
+      const btn = menu.querySelector('.proj-menu-btn');
+      const list = menu.querySelector('.proj-menu-list');
+      list.innerHTML = PROJECTS.map(item).join('') + '<a class="pm-all" href="index.html#projects"><span>All projects</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
+      const links = () => Array.from(list.querySelectorAll('a'));
+      const set = open => { btn.setAttribute('aria-expanded', String(open)); list.hidden = !open; };
+      btn.addEventListener('click', () => { const open = btn.getAttribute('aria-expanded') !== 'true'; set(open); if (open) links()[0].focus(); });
+      menu.addEventListener('keydown', e => {
+        const ls = links(), i = ls.indexOf(document.activeElement);
+        if (e.key === 'Escape') { set(false); btn.focus(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) set(true); ls[(i + 1) % ls.length].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); ls[(i - 1 + ls.length) % ls.length].focus(); }
+      });
+      document.addEventListener('click', e => { if (!menu.contains(e.target)) set(false); });
+      menu.addEventListener('focusout', e => { if (!menu.contains(e.relatedTarget)) set(false); });
+    });
+    document.querySelectorAll('[data-sheet-projects]').forEach(box => {
+      box.innerHTML = '<p>Projects</p>' + PROJECTS.map(p => `<a href="${p.href}"${p.href === here ? ' aria-current="true"' : ''}>${p.name}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`).join('');
+    });
+  }
+
+  /* ---------- Adaptive glass: frost the nav only while it floats over dark media ---------- */
+  function initAdaptiveGlass() {
+    const nav = document.querySelector('.glass-nav');
+    if (!nav || !document.elementsFromPoint) return;
+    const DARK = '.plate, .video, .code-frame, .stack3d, .c-front, .verified, .btn-primary, .lightbox';
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const r = nav.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      const xs = [0.12, 0.3, 0.5, 0.7, 0.88].map(f => r.left + r.width * f);
+      const dark = xs.some(x => document.elementsFromPoint(x, y).some(el => !nav.contains(el) && el.closest && el.closest(DARK)));
+      nav.classList.toggle('on-dark', dark);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    check();
+  }
+
+  /* ---------- Shared 3D tilt + magnetic effects (window.SiteFX) ---------- */
+  const fine = window.matchMedia('(pointer: fine)').matches;
+  const SiteFX = {
+    tilt(el, max) {
+      if (reduceMotion || !fine || !el || el.classList.contains('tilt3d')) return;
+      max = max || parseFloat(el.dataset.tilt3d) || 5;
+      el.classList.add('tilt3d');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--ty', ((x - 0.5) * max).toFixed(2) + 'deg');
+        el.style.setProperty('--tx', ((0.5 - y) * max).toFixed(2) + 'deg');
+        el.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--tx', '0deg'); el.style.setProperty('--ty', '0deg'); });
+    },
+    magnetic(el) {
+      if (reduceMotion || !fine || !el || el.classList.contains('magnetic')) return;
+      el.classList.add('magnetic');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', ((e.clientX - (r.left + r.width / 2)) * 0.22).toFixed(1) + 'px');
+        el.style.setProperty('--my', ((e.clientY - (r.top + r.height / 2)) * 0.3).toFixed(1) + 'px');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--mx', '0px'); el.style.setProperty('--my', '0px'); });
+    }
+  };
+  window.SiteFX = SiteFX;
+  function initFX() {
+    document.querySelectorAll('[data-tilt3d]').forEach(el => SiteFX.tilt(el));
+    document.querySelectorAll('[data-magnetic], .cv-control, .proj-menu-btn').forEach(el => SiteFX.magnetic(el));
+  }
+
+  const run = () => { initNavSheet(); initActiveSection(); initReveal(); initLightbox(); initYear(); initProjectsMenu(); initAdaptiveGlass(); initFX(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();

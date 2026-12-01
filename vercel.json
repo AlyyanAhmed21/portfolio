@@ -5,7 +5,7 @@
       "src": "server.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": "{index.html,main.js,server.js,css/**,js/**,leadops-ai.html,leadops-ai.css,leadops-ai.js,restaurant-ai.html,restaurant-ai.css,restaurant-ai.js,ai-voice-receptionist.html,ai-voice-receptionist.css,ai-voice-receptionist.js,ai-operations-hub.html,ai-operations-hub.css,ai-operations-hub.js,dineflow-whatsapp-ai.html,dineflow-whatsapp-ai.css,dineflow-whatsapp-ai.js,style.css,assets/**,imgs/**,package.json}"
+        "includeFiles": "{index.html,main.js,server.js,css/**,js/**,leadops-ai.html,restaurant-ai.html,ai-voice-receptionist.html,ai-operations-hub.html,dineflow-whatsapp-ai.html,style.css,assets/**,imgs/**,package.json}"
       }
     }
   ],

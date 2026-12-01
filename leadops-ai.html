@@ -12,14 +12,14 @@
   <meta property="og:image" content="assets/Leadops2.0/diagrams/D03-bant-scoring-model.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/design-system.css">
-  <link rel="stylesheet" href="leadops-ai.css">
+  <link rel="stylesheet" href="css/project-page.css">
 </head>
 
 <body id="top" class="case">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="glass-nav" aria-label="LeadOps portfolio">
-    <a class="nav-brand nav-back" href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span class="brand-name">Projects</span></a>
+    <a class="nav-brand nav-back" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span class="brand-name">Portfolio</span></a>
     <nav aria-label="Portfolio sections">
       <ul class="nav-links">
         <li><a href="#architecture" data-nav-link>Architecture</a></li>
@@ -31,6 +31,7 @@
       </ul>
     </nav>
     <div class="nav-actions">
+      <div class="proj-menu" data-proj-menu><button class="proj-menu-btn" type="button" aria-expanded="false" aria-haspopup="true">Projects <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="proj-menu-list" hidden></div></div>
       <a class="btn btn-ghost nav-gh" href="https://github.com/AlyyanAhmed21/leadops-ai-2.0" target="_blank" rel="noopener" aria-label="LeadOps AI 2.0 on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-controls="nav-sheet" aria-expanded="false" aria-label="Open menu">
         <span class="bars" aria-hidden="true"></span><span class="label">Sections</span>
@@ -46,6 +47,7 @@
       <li><a href="#hubspot" data-nav-link>HubSpot &amp; limits</a></li>
       <li><a href="#stack" data-nav-link>Stack</a></li>
     </ul>
+    <div class="sheet-projects" data-sheet-projects></div>
     <div class="sheet-cv">
       <a class="primary" href="https://github.com/AlyyanAhmed21/leadops-ai-2.0" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
       <a href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects</a>
@@ -317,6 +319,6 @@
 
   <script src="js/backdrop.js" defer></script>
   <script src="js/site.js" defer></script>
-  <script src="leadops-ai.js" defer></script>
+  <script src="js/project.js" defer></script>
 </body>
 </html>

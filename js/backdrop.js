@@ -74,15 +74,28 @@ void main(){
   float lamp = exp(-d * d * 1.6) * uMouseOn;      // wide 'reveal' around the cursor
   h -= 0.16 * well;
 
-  // Palette: cream base, blue-grey and sand silk, a hint of periwinkle on the peaks
-  vec3 cream = vec3(0.965, 0.953, 0.933);
-  vec3 sky   = vec3(0.780, 0.845, 0.925);
-  vec3 sand  = vec3(0.935, 0.870, 0.770);
-  vec3 peri  = vec3(0.760, 0.790, 0.950);
-  vec3 col = mix(cream, sky, smoothstep(0.28, 0.78, q.x));
-  col = mix(col, sand, smoothstep(0.38, 0.88, r.y) * 0.65);
-  col = mix(col, peri, smoothstep(0.62, 0.95, h) * 0.30);
-  col = mix(col, cream, 0.08);
+  // Vibrant light palette: cream base with sky, violet, peach and a touch of mint
+  vec3 cream  = vec3(0.972, 0.957, 0.937);
+  vec3 sky    = vec3(0.640, 0.770, 0.985);
+  vec3 violet = vec3(0.790, 0.730, 0.990);
+  vec3 peach  = vec3(1.000, 0.805, 0.680);
+  vec3 mint   = vec3(0.700, 0.915, 0.870);
+  vec3 col = mix(cream, sky, smoothstep(0.22, 0.72, q.x));
+  col = mix(col, peach, smoothstep(0.45, 0.90, r.y) * 0.48);
+  col = mix(col, violet, smoothstep(0.45, 0.85, q.y) * 0.6);
+  col = mix(col, mint, smoothstep(0.62, 0.95, r.x) * 0.30);
+  col = mix(col, cream, 0.06);
+
+  // 3D relief: shade the terrain with a light that follows the cursor
+  vec2 lightUV = mix(vec2(0.18, 0.92), uMouse, uMouseOn);
+#ifdef HAS_DERIV
+  vec3 n = normalize(vec3(-dFdx(h) * 260.0, -dFdy(h) * 260.0, 1.0));
+  vec3 L = normalize(vec3((lightUV - uv) * vec2(asp, 1.0) * 1.4, 0.75));
+  float diff = dot(n, L);
+  float spec = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 40.0);
+  col *= 0.90 + 0.16 * diff;
+  col += vec3(1.0, 0.98, 0.95) * spec * 0.09;
+#endif
 
   // Topographic isolines (every 5th is a slightly stronger index line)
   vec3 ink = vec3(0.122, 0.373, 0.659);
@@ -99,8 +112,8 @@ void main(){
   float iline = 0.0;
 #endif
   // Faint everywhere; the cursor 'lamp' reveals the landscape, strongest in the well
-  col = mix(col, ink, line * (0.075 + 0.22 * lamp + 0.25 * well));
-  col = mix(col, ink, iline * (0.07 + 0.18 * lamp + 0.2 * well));
+  col = mix(col, ink, line * (0.10 + 0.24 * lamp + 0.25 * well));
+  col = mix(col, ink, iline * (0.09 + 0.2 * lamp + 0.2 * well));
 
   // Soft glow at the bottom of the well
   col = mix(col, vec3(1.0), well * 0.18);

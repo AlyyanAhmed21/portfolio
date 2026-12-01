@@ -351,3 +351,31 @@
 }
 .private-badge:hover { background: #FFEFD3; color: #5A3B0E; }
 .private-badge i { font-size: 12px; }
+
+/* =====================================================================
+   3D + interaction layer
+   ===================================================================== */
+/* (tilt3d + magnetic base styles live in css/design-system.css) */
+.cap-tabs [role="tab"][aria-selected="true"] { --tbase: translateX(4px); }
+.pipeline li.lit { --tbase: translateY(-3px); }
+.job-card:hover, .focus li:hover { --tbase: translateY(-3px); }
+
+/* Hero: copy tilts in space; the name gets a light-aware 3D extrusion */
+.hero-copy {
+  transform: perspective(1400px) rotateY(calc(var(--hx, 0) * 5deg)) rotateX(calc(var(--hy, 0) * -4deg));
+  transform-style: preserve-3d;
+}
+.hero-copy .hud { transform: translateZ(40px); }
+.hero-copy .focus { transform: translateZ(28px); }
+.hero-copy .hero-actions { transform: translateZ(50px); }
+.hero-name {
+  transform: translateZ(18px);
+  filter:
+    drop-shadow(calc(1px - var(--hx, 0) * 2px) calc(2px - var(--hy, 0) * 2px) 0 rgba(31,95,168,.16))
+    drop-shadow(calc(2px - var(--hx, 0) * 4px) calc(4px - var(--hy, 0) * 4px) 0 rgba(31,95,168,.10))
+    drop-shadow(calc(3px - var(--hx, 0) * 6px) calc(6px - var(--hy, 0) * 6px) 0 rgba(31,95,168,.06))
+    drop-shadow(0 26px 40px rgba(31,60,100,.16));
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy, .hero-copy .hud, .hero-copy .focus, .hero-copy .hero-actions, .hero-name { transform: none; }
+}
