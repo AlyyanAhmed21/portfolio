@@ -1,0 +1,26 @@
+%% D01 — LeadOps AI 2.0 system architecture (editable source for D01-system-architecture.svg)
+%% Arrows point from caller to callee. Verified against: frontend/src/App.jsx, frontend/vite.config.js,
+%% backend/app/main.py, backend/app/api/v1/*.py, backend/app/services/hubspot.py, workflows/n8n/*.json
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Segoe UI, -apple-system, Inter, Arial, sans-serif", "fontSize": "15px", "primaryTextColor": "#1C2025", "lineColor": "#6E7885", "background": "#F7F6F3"}}}%%
+flowchart LR
+    UI["<b>React + Vite dashboard</b><br/>Dashboard · Leads · Operations<br/>Analytics · ICP settings"]
+    N8N["<b>n8n</b><br/>Qualification workflow · 21 nodes<br/>Error workflow NA10 · 3 nodes<br/>No database access"]
+    API["<b>FastAPI</b> — source of truth<br/>/api/v1 · 20 operations<br/>scoring.py · hubspot.py"]
+    GEM["<b>Google Gemini</b><br/>gemini-3.6-flash<br/><i>external service</i>"]
+    DB[("<b>PostgreSQL</b><br/>6 tables · Alembic (7 revisions)")]
+    HS["<b>HubSpot CRM</b><br/>CRM v3 contacts API<br/><i>external · mocked tests only</i>"]
+
+    UI -- "① POST /webhook/leadops-qualify<br/>{ lead_id, request_id }" --> N8N
+    N8N -- "② REST: jobs · lead · ICP · results" --> API
+    N8N -- "③ BANT prompt + lead + ICP" --> GEM
+    UI -- "REST /api/v1 (Vite proxy)<br/>leads · analytics · jobs · ICP · sync trigger" --> API
+    API -- "SQLAlchemy (only DB client)" --> DB
+    API -. "on demand: user clicks Sync<br/>backend-only token" .-> HS
+
+    classDef client fill:#FFFFFF,stroke:#D2D8DF,stroke-width:1.5px,color:#1C2025
+    classDef core fill:#EEF3F9,stroke:#A9BCD3,stroke-width:1.5px,color:#1C2025
+    classDef ext fill:#FFFFFF,stroke:#8C99A9,stroke-width:1.5px,stroke-dasharray:6 4,color:#1C2025
+    class UI,DB client
+    class N8N,API core
+    class GEM,HS ext
+    linkStyle 0,1,2 stroke:#2E5C93,stroke-width:2.4px

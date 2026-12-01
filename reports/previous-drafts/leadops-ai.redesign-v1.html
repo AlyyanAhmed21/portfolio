@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadOps AI 2.0 | Case Study by Alyyan Ahmed</title>
+  <meta name="description" content="LeadOps AI 2.0: a full-stack lead qualification system where Gemini extracts BANT evidence and the FastAPI backend makes the decision. n8n orchestration, PostgreSQL, React. A portfolio project validated locally.">
+  <meta name="theme-color" content="#F6F3EE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2316191D%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-family=%22Segoe UI,Arial%22 font-size=%2226%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EAA%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="LeadOps AI 2.0: AI-assisted lead qualification case study">
+  <meta property="og:description" content="Gemini extracts the evidence; the backend makes the decision. A portfolio project validated locally.">
+  <meta property="og:image" content="assets/Leadops2.0/diagrams/D03-bant-scoring-model.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="leadops-ai.css">
+  <link rel="preload" as="image" href="assets/Leadops2.0/screenshots/dashboard-overview.png">
+</head>
+
+<body id="top" class="case">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="glass-nav" aria-label="Case study">
+    <a class="nav-brand nav-back" href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span class="brand-name">Projects</span></a>
+    <nav aria-label="Case study sections">
+      <ul class="nav-links">
+        <li><a href="#problem" data-nav-link>Problem</a></li>
+        <li><a href="#solution" data-nav-link>Solution</a></li>
+        <li><a href="#qualification" data-nav-link>Qualification</a></li>
+        <li><a href="#workflow" data-nav-link>Workflow</a></li>
+        <li><a href="#reliability" data-nav-link>Reliability</a></li>
+        <li><a href="#stack" data-nav-link>Stack</a></li>
+        <li><a href="#status" data-nav-link>Status</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost nav-gh" href="https://github.com/AlyyanAhmed21/leadops-ai-2.0" target="_blank" rel="noopener" aria-label="LeadOps AI 2.0 on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="nav-sheet" aria-expanded="false" aria-label="Open menu">
+        <span class="bars" aria-hidden="true"></span><span class="label">Sections</span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <ul>
+      <li><a href="#problem" data-nav-link>Problem</a></li>
+      <li><a href="#solution" data-nav-link>Solution</a></li>
+      <li><a href="#qualification" data-nav-link>Qualification engine</a></li>
+      <li><a href="#workflow" data-nav-link>Workflow</a></li>
+      <li><a href="#reliability" data-nav-link>Reliability</a></li>
+      <li><a href="#stack" data-nav-link>Stack</a></li>
+      <li><a href="#status" data-nav-link>Validation &amp; status</a></li>
+    </ul>
+    <div class="sheet-cv">
+      <a class="primary" href="https://github.com/AlyyanAhmed21/leadops-ai-2.0" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a>
+      <a href="assets/Alyyan_Ahmed_Resume.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> View CV</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ================= 1. HERO ================= -->
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="wrap cs-hero-grid">
+        <div class="cs-hero-copy">
+          <p class="eyebrow">AI engineering · Full-stack · Portfolio project</p>
+          <h1 class="display" id="cs-title">LeadOps AI 2.0</h1>
+          <p class="lead">A full-stack lead management system where Gemini extracts the evidence and the backend makes the decision: BANT qualification orchestrated by n8n, persisted in PostgreSQL, and surfaced in a React operations dashboard.</p>
+          <p class="cs-problem-line">Lead qualification is usually a judgement call made in someone's head, recorded nowhere, and impossible to audit later.</p>
+          <ul class="chips" aria-label="Technologies">
+            <li class="chip">React</li><li class="chip">Vite</li><li class="chip">FastAPI</li><li class="chip">PostgreSQL</li><li class="chip">SQLAlchemy</li><li class="chip">Alembic</li><li class="chip">n8n</li><li class="chip accent">Google Gemini</li><li class="chip">HubSpot API</li>
+          </ul>
+          <dl class="meta-row">
+            <div><dt>Role</dt><dd>Sole designer and engineer</dd></div>
+            <div><dt>Status</dt><dd>Validated locally (Nov 2026)</dd></div>
+            <div><dt>Type</dt><dd>Portfolio project</dd></div>
+          </dl>
+          <div class="cs-actions">
+            <a class="btn btn-accent" href="https://github.com/AlyyanAhmed21/leadops-ai-2.0" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
+            <a class="text-link" href="#qualification">Jump to the qualification engine <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <figure class="media cs-hero-media">
+          <p class="media-tag ss">Screenshot</p>
+          <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/dashboard-overview.png" data-title="Dashboard overview">
+            <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>LeadOps AI · Dashboard</span></span>
+            <img src="assets/Leadops2.0/screenshots/dashboard-overview.png" width="1897" height="902" fetchpriority="high"
+                 alt="LeadOps AI dashboard with lead totals, a tier distribution donut and a pipeline-by-status bar.">
+            <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+          </button>
+          <figcaption><strong>Local demo with synthetic test leads.</strong> Every lead, email and company shown on this page is test data.</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <dl class="facts" aria-label="Facts at a glance">
+          <div><dt>Status</dt><dd>Core functionality complete for its demonstration scope. Validated locally, not publicly deployed.</dd></div>
+          <div><dt>Timeline</dt><dd>13 Oct → Nov 2026 · 7 commits across Phases 0–4, then final integration and validation</dd></div>
+          <div><dt>Size</dt><dd>20 REST operations on 14 paths · 6 tables · 7 migrations · 21-node workflow + 3-node error workflow · 5 dashboard views</dd></div>
+          <div><dt>Verified</dt><dd>63/63 backend tests and 10/10 mocked HubSpot tests, plus a production build (re-run 30 Nov 2026). One live dashboard → n8n → Gemini → database run (17 Nov 2026)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= 2. THE PROBLEM ================= -->
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">01 · The problem</p>
+          <h2 id="problem-title">Manual qualification doesn't leave a trail.</h2>
+        </div>
+        <div class="problem-grid">
+          <div class="problem-col reveal">
+            <h3>What goes wrong when leads are evaluated manually</h3>
+            <ul class="icon-rows" role="list">
+              <li><span class="ir-ico" aria-hidden="true"><i class="fa-solid fa-scale-unbalanced"></i></span><div><h4>Inconsistent judgement</h4><p>Two people reading the same notes reach different conclusions, and the criteria are rarely written down.</p></div></li>
+              <li><span class="ir-ico" aria-hidden="true"><i class="fa-solid fa-circle-question"></i></span><div><h4>Decisions without evidence</h4><p>A lead is marked "hot", but nobody can say later which facts justified it.</p></div></li>
+              <li><span class="ir-ico" aria-hidden="true"><i class="fa-solid fa-puzzle-piece"></i></span><div><h4>Fragmented tools</h4><p>Notes live in one place, scoring in a spreadsheet and the CRM somewhere else, while automations run out of sight.</p></div></li>
+              <li><span class="ir-ico" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span><div><h4>Silent automation failures</h4><p>A workflow fails halfway, and there is no record of what ran, what was saved, or whether a retry will duplicate it.</p></div></li>
+            </ul>
+          </div>
+          <div class="problem-col needs reveal">
+            <h3>What a better system needs</h3>
+            <ul class="icon-rows" role="list">
+              <li><span class="ir-ico ok" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span><div><h4>An explicit framework</h4><p>BANT, applied the same way every time.</p></div></li>
+              <li><span class="ir-ico ok" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span><div><h4>AI that reads, not rules</h4><p>The model reads and summarises the evidence but does not make the final call on its own.</p></div></li>
+              <li><span class="ir-ico ok" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><div><h4>One place for everything</h4><p>Leads, qualification history and activity live together.</p></div></li>
+              <li><span class="ir-ico ok" aria-hidden="true"><i class="fa-solid fa-route"></i></span><div><h4>Traceable runs</h4><p>Persisted, inspectable job state, so every automated run has a traceable outcome.</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. THE SOLUTION ================= -->
+    <section class="section band-soft" id="solution" aria-labelledby="solution-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">02 · The solution</p>
+          <h2 id="solution-title">One application. Explicit contracts between the parts.</h2>
+          <p>LeadOps AI brings the pieces into one application. Leads live in the app's own PostgreSQL database. The React dashboard manages them and starts qualification. An n8n workflow coordinates each run: it creates a tracked job, gathers the lead and Ideal Customer Profile from the API, asks Gemini for an evidence-based BANT assessment, validates the answer and hands it back to the API. The API calculates the final score and tier, stores everything in one transaction, and the dashboard shows the result, the job and the activity history.</p>
+        </div>
+      </div>
+      <figure class="media full-diagram reveal">
+        <div class="wrap-wide">
+          <p class="media-tag dg">Diagram · D01 System architecture</p>
+          <button class="zoom diagram-plate" type="button" data-lightbox="assets/Leadops2.0/diagrams/D01-system-architecture.svg" data-title="D01 · System architecture" data-diagram>
+            <img src="assets/Leadops2.0/diagrams/D01-system-architecture.svg" width="1600" height="1000" loading="lazy"
+                 alt="System architecture: the React dashboard calls FastAPI and the n8n webhook; n8n calls FastAPI and Gemini; FastAPI alone talks to PostgreSQL and, on demand, HubSpot.">
+            <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+          </button>
+          <figcaption>Every arrow is a real call path, checked against the source. Nothing bypasses the API: n8n never touches the database, and the browser has no direct path to Gemini or HubSpot. HubSpot is marked as tested with mocks only.</figcaption>
+        </div>
+      </figure>
+      <div class="wrap">
+        <ul class="owner-cards" role="list">
+          <li class="card reveal"><span class="oc-ico" aria-hidden="true"><i class="fa-solid fa-database"></i></span><h3>The app owns the data</h3><p>PostgreSQL through FastAPI is the source of truth. n8n never touches the database directly.</p></li>
+          <li class="card reveal"><span class="oc-ico" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span><h3>The workflow owns the coordination</h3><p>n8n sequences the steps, retries transient failures and reports job status back to the API.</p></li>
+          <li class="card reveal"><span class="oc-ico accent" aria-hidden="true"><i class="fa-solid fa-calculator"></i></span><h3>Code owns the decision</h3><p>Gemini proposes four component scores; the backend computes the total and tier.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 4. APPLICATION DASHBOARD ================= -->
+    <section class="section" id="dashboard" aria-labelledby="dash-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">03 · Application dashboard</p>
+          <h2 id="dash-title">The operational home screen.</h2>
+          <p>Everything on it is computed from the database by <code>/api/v1/leads/analytics/summary</code>, not from the 100 rows the table happens to load: total leads, processed, hot and cold counts, the tier distribution, the pipeline by status, the average score and a 30-day lead-creation trend.</p>
+        </div>
+        <figure class="media reveal">
+          <p class="media-tag ss">Screenshot</p>
+          <div class="plate">
+            <div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Dashboard</span></div>
+            <div class="annotated">
+              <button class="zoom" type="button" data-lightbox="assets/Leadops2.0/screenshots/dashboard-overview.png" data-title="Dashboard overview">
+                <img src="assets/Leadops2.0/screenshots/dashboard-overview.png" width="1897" height="902" loading="lazy"
+                     alt="LeadOps dashboard showing 4 stat cards (4 total, 4 processed, 1 hot, 3 cold), a tier donut chart and the pipeline overview with 4 qualified leads.">
+                <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+              </button>
+              <span class="marker" style="--x:20.5%;--y:30%" aria-hidden="true">1</span>
+              <span class="marker" style="--x:21%;--y:57%" aria-hidden="true">2</span>
+              <span class="marker" style="--x:61%;--y:57%" aria-hidden="true">3</span>
+            </div>
+          </div>
+          <figcaption><strong>Dashboard:</strong> persisted analytics for the four synthetic demo leads. The lower "Lead quality" panel and 30-day trend sit below this capture.</figcaption>
+        </figure>
+        <ol class="annot-cards" role="list">
+          <li class="card"><span class="marker static" aria-hidden="true">1</span><div><h3>Stat cards</h3><p>Total, processed, hot (score ≥ 75) and cold (score &lt; 50).</p></div></li>
+          <li class="card"><span class="marker static" aria-hidden="true">2</span><div><h3>Lead distribution</h3><p>An SVG donut of leads by tier: 1 hot, 0 warm, 3 cold.</p></div></li>
+          <li class="card"><span class="marker static" aria-hidden="true">3</span><div><h3>Pipeline overview</h3><p>Lead counts across the pipeline statuses. All four demo leads are <em>Qualified</em>.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 5. LEAD MANAGEMENT ================= -->
+    <section class="section band" id="leads" aria-labelledby="leads-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">04 · Lead management</p>
+          <h2 id="leads-title">Every lead carries its own history.</h2>
+          <p>Leads are created with normalised, duplicate-checked email addresses, and every change is written to an activity timeline. The Leads view supports search, tier and status filters, and sorting by score or date. Each row has a one-click <b>Qualify</b> action.</p>
+        </div>
+        <figure class="media reveal">
+          <p class="media-tag ss">Screenshot</p>
+          <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/leads-management.png" data-title="Leads view">
+            <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Leads</span></span>
+            <img src="assets/Leadops2.0/screenshots/leads-management.png" width="1917" height="903" loading="lazy"
+                 alt="Leads view with search, tier and status filters, a sort control, and four synthetic leads with AI scores 100, 35, 0 and 45, tier pills, and per-row Qualify and HubSpot sync actions.">
+            <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+          </button>
+          <figcaption><strong>Leads:</strong> search, filters and sorting over four synthetic leads (scores 100, 35, 0 and 45), each with a one-click Qualify action.</figcaption>
+        </figure>
+
+        <div class="split-7-5">
+          <figure class="media reveal">
+            <p class="media-tag ss">Screenshot</p>
+            <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/lead-qualification-details.png" data-title="Lead profile">
+              <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Lead profile</span></span>
+              <img src="assets/Leadops2.0/screenshots/lead-qualification-details.png" width="1916" height="876" loading="lazy"
+                   alt="Lead profile for the synthetic lead Strong BANTTest: score 100/100, tier Hot, status Qualified, HubSpot Not Synced, contact details and discovery notes, and a qualification history with two runs.">
+              <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+            </button>
+            <figcaption><strong>Lead profile:</strong> score, tier, status, HubSpot state, contact details, discovery notes and the persisted qualification history.</figcaption>
+          </figure>
+          <figure class="media reveal">
+            <p class="media-tag ss">Screenshot</p>
+            <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/add-lead-form.png" data-title="Add a lead">
+              <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Add a lead</span></span>
+              <span class="crop" style="--iw:1911;--cx:600;--cy:66;--cw:710;--ch:782">
+                <img src="assets/Leadops2.0/screenshots/add-lead-form.png" width="1911" height="900" loading="lazy"
+                     alt="Add a lead form: first and last name and email (required), company, job title, phone, website, and a Qualification notes field. Placeholder text only.">
+              </span>
+              <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+            </button>
+            <figcaption><strong>Qualification notes:</strong> the discovery evidence the AI is asked to read.</figcaption>
+          </figure>
+        </div>
+        <ul class="fact-bullets reveal" role="list">
+          <li>Email uniqueness is enforced twice: by the API and by a unique index on <code>lower(trim(email))</code>.</li>
+          <li>Status changes and qualifications write typed <code>lead_activities</code> rows with JSON metadata.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 6. AI QUALIFICATION ENGINE ================= -->
+    <section class="section engine" id="qualification" aria-labelledby="engine-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">05 · AI qualification engine</p>
+          <h2 id="engine-title">Code makes the decision. AI provides the evidence.</h2>
+          <p>The most important design decision in LeadOps is what the model is <b>not</b> allowed to do. Gemini doesn't decide whether a lead is hot. It reads the lead record and discovery notes and scores four dimensions, Budget, Authority, Need and Timeline, from 0 to 25 each, citing the evidence it found. The backend adds those scores up and assigns the tier using fixed thresholds. The database rejects any row where the numbers don't add up.</p>
+        </div>
+      </div>
+
+      <figure class="media d03 reveal">
+        <div class="wrap-wide">
+          <p class="d03-lead">Gemini reads the evidence; the application makes the decision.</p>
+          <p class="media-tag dg">Diagram · D03 BANT scoring model</p>
+          <button class="zoom diagram-plate" type="button" data-lightbox="assets/Leadops2.0/diagrams/D03-bant-scoring-model.svg" data-title="D03 · BANT scoring model" data-diagram>
+            <img src="assets/Leadops2.0/diagrams/D03-bant-scoring-model.svg" width="1600" height="1000" loading="lazy"
+                 alt="BANT scoring model in three columns: Gemini proposes four integer scores from 0 to 25 plus summary, evidence, red flags, up to three talking points and a confidence value; the application validates them in three layers (n8n, Pydantic, PostgreSQL CHECK constraints); the application calculates total = B + A + N + T and the tier: hot 75 or more, warm 50 to 74, cold below 50.">
+            <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+          </button>
+          <ol class="d03-anchors" role="list" aria-label="The three columns of the diagram">
+            <li><span>1</span><b>Generated by Gemini</b><em>proposed</em></li>
+            <li><span>2</span><b>Validated in three layers</b><em>n8n · Pydantic · PostgreSQL</em></li>
+            <li><span>3</span><b>Calculated by the application</b><em>deterministic</em></li>
+          </ol>
+        </div>
+      </figure>
+
+      <div class="wrap">
+        <div class="resp-wrap reveal">
+          <h3 class="sub-title">Who is responsible for what</h3>
+          <div class="table-scroll" role="region" aria-label="Responsibility table" tabindex="0">
+            <table class="resp">
+              <thead><tr><th scope="col">Responsibility</th><th scope="col">Gemini (via n8n)</th><th scope="col">Deterministic code</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Read lead record, notes, ICP</th><td><span class="yes">✔</span></td><td></td></tr>
+                <tr><th scope="row">Score B / A / N / T (0–25 each)</th><td><span class="yes">✔</span> proposes</td><td><span class="yes">✔</span> validates range (n8n + Pydantic + DB)</td></tr>
+                <tr><th scope="row">Evidence per dimension, summary, red flags, ≤ 3 talking points, confidence</th><td><span class="yes">✔</span></td><td><span class="yes">✔</span> type-checks</td></tr>
+                <tr><th scope="row">Total score</th><td><span class="no">✘</span> told not to return it</td><td><span class="yes">✔</span> <code>sum()</code> in <code>scoring.py</code></td></tr>
+                <tr><th scope="row">Tier (hot / warm / cold)</th><td><span class="no">✘</span></td><td><span class="yes">✔</span> ≥ 75 / ≥ 50 / &lt; 50</td></tr>
+                <tr><th scope="row">Integrity</th><td></td><td><span class="yes">✔</span> <code>CHECK total = B+A+N+T</code>, tier and confidence checks</td></tr>
+                <tr><th scope="row">Update lead, log activity</th><td></td><td><span class="yes">✔</span> one transaction</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="engine-split">
+          <figure class="media code-card reveal">
+            <p class="media-tag code">Code · C01</p>
+            <div class="code-frame">
+              <div class="code-head"><span>backend/app/services/scoring.py</span><span class="muted-on-dark">calculate_score()</span></div>
+<pre><code><span class="k">def</span> <span class="f">calculate_score</span>(budget: <span class="t">int</span>, authority: <span class="t">int</span>, need: <span class="t">int</span>, timeline: <span class="t">int</span>) -&gt; Score:
+    values = (budget, authority, need, timeline)
+    <span class="k">if</span> <span class="f">any</span>(<span class="f">type</span>(value) <span class="k">is not</span> <span class="t">int</span> <span class="k">or not</span> <span class="n">0</span> &lt;= value &lt;= <span class="n">25</span> <span class="k">for</span> value <span class="k">in</span> values):
+        <span class="k">raise</span> ValueError(<span class="s">"Each BANT component must be an integer from 0 to 25."</span>)
+    total = <span class="f">sum</span>(values)
+    tier = <span class="s">"hot"</span> <span class="k">if</span> total &gt;= <span class="n">75</span> <span class="k">else</span> <span class="s">"warm"</span> <span class="k">if</span> total &gt;= <span class="n">50</span> <span class="k">else</span> <span class="s">"cold"</span>
+    <span class="k">return</span> Score(total=total, tier=tier)</code></pre>
+            </div>
+            <figcaption><strong>The whole decision:</strong> a range check, a sum and two thresholds. Nothing the model returns can change this path.</figcaption>
+          </figure>
+
+          <div class="rules reveal">
+            <h3 class="sub-title">The prompt's rules <span class="muted small">(prompt version <code>bant-v1</code>)</span></h3>
+            <ul class="quote-rules" role="list">
+              <li>“Evaluate only evidence present in the supplied lead record. Do not invent facts.”</li>
+              <li>“Missing evidence should lower the score and be noted in red_flags.”</li>
+              <li>“Do not infer budget, decision-making authority, business pain, or purchase timeline from job title/company alone.”</li>
+              <li>“Do not return total_score or tier; the API calculates them.”</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 6.3 The score, visualised (interactive) -->
+        <div class="score-block reveal" aria-labelledby="score-title">
+          <div class="score-head">
+            <h3 class="sub-title" id="score-title">The score, visualised</h3>
+            <p class="small muted">Synthetic test leads. Illustrates scoring behaviour; not an accuracy measure.</p>
+          </div>
+
+          <div class="score-grid">
+            <div class="score-viz">
+              <p class="viz-label">Score composition · <b>Strong BANTTest</b>. Hover or focus a dimension to see its evidence rule.</p>
+              <div class="composition" role="group" aria-label="Score composition for Strong BANTTest">
+                <button class="dim" type="button" data-dim="budget" aria-describedby="dim-detail"><span>Budget</span><b>25<small>/25</small></b></button>
+                <button class="dim" type="button" data-dim="authority" aria-describedby="dim-detail"><span>Authority</span><b>25<small>/25</small></b></button>
+                <button class="dim" type="button" data-dim="need" aria-describedby="dim-detail"><span>Need</span><b>25<small>/25</small></b></button>
+                <button class="dim" type="button" data-dim="timeline" aria-describedby="dim-detail"><span>Timeline</span><b>25<small>/25</small></b></button>
+              </div>
+              <div class="dim-detail" id="dim-detail" aria-live="polite">
+                <p class="dd-rule"><b>Evidence rule.</b> Each dimension is scored only from evidence in the lead record and notes. Missing evidence lowers the score and is listed as a red flag; nothing is inferred from job title or company alone.</p>
+                <p class="dd-ev"><b>In this run:</b> <span>select a dimension.</span></p>
+              </div>
+
+              <div class="ruler" aria-label="Tier thresholds with three synthetic scenario totals">
+                <div class="ruler-bar" aria-hidden="true">
+                  <span class="seg cold" style="--w:50%">cold · 0–49</span>
+                  <span class="seg warm" style="--w:25%">warm · 50–74</span>
+                  <span class="seg hot" style="--w:25%">hot · 75–100</span>
+                </div>
+                <div class="ruler-ticks" aria-hidden="true"><span style="--p:0%">0</span><span style="--p:50%">50</span><span style="--p:75%">75</span><span style="--p:100%">100</span></div>
+                <ul class="ruler-marks" role="list">
+                  <li style="--p:0%" class="cold"><b>0</b> Weak lead · cold</li>
+                  <li style="--p:35%" class="cold"><b>35</b> Intermediate lead · cold</li>
+                  <li style="--p:100%" class="hot"><b>100</b> Strong BANTTest · hot</li>
+                </ul>
+              </div>
+              <p class="caption">Totals from the recorded scenario run (3 Nov 2026) and the live run (17 Nov 2026). Component breakdown is shown for the strong lead only.</p>
+            </div>
+
+            <figure class="media score-shot">
+              <p class="media-tag ss">Screenshot · cropped</p>
+              <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/lead-qualification-details.png" data-title="Lead profile · qualification history">
+                <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Qualification history</span></span>
+                <span class="crop" style="--iw:1916;--cx:840;--cy:318;--cw:672;--ch:558">
+                  <img src="assets/Leadops2.0/screenshots/lead-qualification-details.png" width="1916" height="876" loading="lazy"
+                       alt="Qualification history for Strong BANTTest: two runs on 17 Nov and 3 Nov 2026, each 100/100 hot with a summary, Budget, Authority, Need and Timeline each 25/25, and red flags.">
+                </span>
+                <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+              </button>
+              <figcaption><strong>The scoring model in the real UI:</strong> Gemini's summary and red flags, with the backend-computed total and tier.</figcaption>
+            </figure>
+          </div>
+
+          <aside class="callout reveal">
+            <h4><i class="fa-solid fa-code-compare" aria-hidden="true"></i> Same scores, different red flags</h4>
+            <p>The two persisted runs for this lead both scored 100/100 hot, but raised <b>different red flags</b>. The 3 Nov run flagged that the job-title field ("Synthetic QA Contact") conflicts with notes describing a CTO; the 17 Nov run did not. That is why evidence and red flags are stored per run, and why no accuracy claim is made.</p>
+          </aside>
+        </div>
+
+        <!-- 6.4 Output anatomy -->
+        <div class="anatomy reveal">
+          <div>
+            <h3 class="sub-title">Output anatomy</h3>
+            <p>Each qualification is stored as a structured, versioned record rather than free text.</p>
+            <p class="small muted">The lead profile shows the scores, summary and red flags. Evidence, talking points and confidence are stored and served by the API (<code>GET /api/v1/leads/{id}/qualification-results</code>) but not yet displayed in the dashboard.</p>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Qualification result fields" tabindex="0">
+            <table class="fields">
+              <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>budget_score</code> … <code>timeline_score</code></td><td>Model-proposed, range-validated (0–25)</td></tr>
+                <tr><td><code>total_score</code>, <code>tier</code></td><td>Computed by the backend</td></tr>
+                <tr><td><code>reasoning</code></td><td>The model's evidence-based summary</td></tr>
+                <tr><td><code>evidence.budget</code> … <code>evidence.timeline</code></td><td>Per-dimension evidence, or "unknown"</td></tr>
+                <tr><td><code>evidence.red_flags</code>, <code>evidence.talking_points</code></td><td>Concerns and up to three follow-up questions</td></tr>
+                <tr><td><code>confidence</code></td><td>0–1, as reported by the model</td></tr>
+                <tr><td><code>model</code>, <code>prompt_version</code></td><td><code>gemini-3.6-flash</code>, <code>bant-v1</code>, so results stay traceable when the prompt changes</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6.5 ICP -->
+        <div class="icp split-5-7 reveal">
+          <div>
+            <h3 class="sub-title">Ideal Customer Profile as context</h3>
+            <p>Qualification can be tuned to a business through a persisted ICP: target industries, roles, company size, priority needs, and budget and timeline guidance. The workflow fetches it before every run and passes it to Gemini <b>as context only</b>. The prompt still forbids assuming facts the lead didn't provide, and saving a new profile never rescores historical results.</p>
+          </div>
+          <figure class="media">
+            <p class="media-tag ss">Screenshot</p>
+            <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/icp-settings.png" data-title="ICP settings">
+              <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>ICP settings</span></span>
+              <img src="assets/Leadops2.0/screenshots/icp-settings.png" width="1897" height="902" loading="lazy"
+                   alt="ICP settings view showing the persisted profile LeadOps Local Test ICP with JSON criteria for company size, priority needs, budget guidance, target roles and industries.">
+              <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+            </button>
+            <figcaption><strong>ICP settings:</strong> the persisted profile "LeadOps Local Test ICP" and its JSON criteria (test values).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. WORKFLOW ORCHESTRATION ================= -->
+    <section class="section band" id="workflow" aria-labelledby="wf-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">06 · Workflow orchestration</p>
+          <h2 id="wf-title">One click, ten tracked stages.</h2>
+          <p>One click on <b>Qualify</b> sends <code>{ lead_id, request_id }</code> to an n8n webhook. The workflow is the coordinator: it never writes to the database itself. Every read and write goes through the FastAPI API, and each step's outcome is recorded on a persisted qualification job.</p>
+        </div>
+
+        <div class="stages reveal" data-stages>
+          <p class="media-tag dg">Diagram · D06 Stage strip <span class="muted">(select a stage)</span></p>
+          <ol class="stage-list" role="list">
+            <li><button type="button" class="stage-btn" aria-expanded="true" aria-controls="sd-1"><span class="sn">1</span><span class="st">Request received</span></button>
+              <div class="stage-detail" id="sd-1"><p class="sd-node">n8n · Qualification Webhook</p><p><code>POST /webhook/leadops-qualify</code> receives <code>{ lead_id, request_id }</code> from the dashboard.</p></div></li>
+            <li><button type="button" class="stage-btn" aria-expanded="false" aria-controls="sd-2"><span class="sn">2</span><span class="st">Validate</span></button>
+              <div class="stage-detail" id="sd-2"><p class="sd-node">n8n · Validate Trigger</p><p>UUID check; <code>request_id</code> ≤ 200 characters; derive the idempotency key.</p></div></li>
+            <li><button type="button" class="stage-btn" aria-expanded="false" aria-controls="sd-3"><span class="sn">3</span><span class="st">Create or reuse job</span></button>
+              <div class="stage-detail" id="sd-3"><p class="sd-node">n8n · Create or Get Qualification Job → Inspect Job Response</p><p>The job is unique per <code>(lead_id, request_id)</code>; a repeat request gets the existing job back.</p></div></li>
+            <li><button type="button" class="stage-btn" aria-expanded="false" aria-controls="sd-4"><span class="sn">4</span><span class="st">Decide whether to run</span></button>
+              <div class="stage-detail" id="sd-4"><p class="sd-node">n8n · IF Job Succeeded / Pending / Running</p><p>Done → return the existing result · running → 202 · not runnable (<code>retryable</code> or <code>failed</code>) → 409 · queued → continue.</p></div></li>
+            <li><button type="button" class="stage-btn" aria-expanded="false" aria-controls="sd-5"><span class="sn">5</span><span class="st">Mark running</span></button>
+              <div class="stage-detail" id="sd-5"><p class="sd-node">n8n · Mark Job Running</p><p>The API increments <code>attempt_count</code> and sets <code>started_at</code>.</p></div></li>
+            <li><button type="button" class="stage-btn" aria-expanded="false" aria-controls="sd-6"><span class="sn">6</span><span class="st">Gather context</span></button>
+              <div class="stage-detail" id="sd-6"><p class="sd-node">n8n · Fetch Lead → Fetch ICP Profile → Prepare Gemini Request</p><p>Requires an id, name and email; the ICP is attached as context only.</p></div></li>
+            <li><button type="button" class="stage-btn" aria-expanded="false" aria-controls="sd-7"><span class="sn">7</span><span class="st">Gemini</span></button>
+              <div class="stage-detail" id="sd-7"><p class="sd-node">n8n · Gemini – Message a Model</p><p>Evidence-only BANT prompt (<code>bant-v1</code>); the model must not return a total or tier.</p></div></li>
+            <li><button type="button" class="stage-btn" aria-expanded="false" aria-controls="sd-8"><span class="sn">8</span><span class="st">Validate output</span></button>
+              <div class="stage-detail" id="sd-8"><p class="sd-node">n8n · Validate Gemini Output</p><p>Find the JSON (even inside code fences or surrounding text), then check ranges and types.</p></div></li>
+            <li><button type="button" class="stage-btn" aria-expanded="false" aria-controls="sd-9"><span class="sn">9</span><span class="st">Persist</span></button>
+              <div class="stage-detail" id="sd-9"><p class="sd-node">n8n · Persist Qualification</p><p><code>POST …/qualification-results</code> with an <code>Idempotency-Key</code>. The backend computes the total and tier and commits in one transaction.</p></div></li>
+            <li><button type="button" class="stage-btn" aria-expanded="false" aria-controls="sd-10"><span class="sn">10</span><span class="st">Complete</span></button>
+              <div class="stage-detail" id="sd-10"><p class="sd-node">n8n · Code → Mark Job Succeeded → Respond</p><p>Link <code>result_id</code> to the job; return <code>{ success, lead_id, result_id, job_id, status }</code>.</p></div></li>
+          </ol>
+          <div class="stage-foot">
+            <p class="small"><i class="fa-solid fa-life-ring" aria-hidden="true"></i> If any step fails after retries (every HTTP node retries up to three times), a separate <b>error workflow</b> rebuilds the lead and job from the failed execution and marks the job <code>retryable</code> with the error message, the failed node and the execution ID.</p>
+            <button class="btn btn-ghost" type="button" data-lightbox="assets/Leadops2.0/diagrams/D02-qualification-workflow.svg" data-title="D02 · Lead qualification workflow (full sequence)" data-diagram data-tall>
+              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Open the full sequence diagram (D02)
+            </button>
+          </div>
+        </div>
+
+        <figure class="media n8n reveal">
+          <p class="media-tag ss">Screenshot</p>
+          <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/n8n-qualification-workflow.png" data-title="n8n qualification workflow (21 nodes)">
+            <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>n8n · LeadOps AI – Lead Qualification</span></span>
+            <img src="assets/Leadops2.0/screenshots/n8n-qualification-workflow.png" width="1508" height="547" loading="lazy"
+                 alt="The real n8n canvas with 21 nodes: webhook and validation, job create or reuse, IF branches on job status, then Mark Job Running, Fetch Lead, Fetch ICP, Gemini, Validate, Persist and Mark Job Succeeded.">
+            <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Click to enlarge</span>
+          </button>
+          <figcaption><strong>The n8n qualification workflow:</strong> validate, create or reuse the job, branch on job status, then Mark Job Running → Fetch Lead → Fetch ICP → Gemini → Validate → Persist → Mark Job Succeeded. Node labels are small; enlarge, or use the stage strip above.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= 8. RELIABILITY ================= -->
+    <section class="section" id="reliability" aria-labelledby="rel-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">07 · Reliability and engineering decisions</p>
+          <h2 id="rel-title">Built for the second run, not just the first.</h2>
+          <p>Seven failure modes an AI workflow will eventually hit, and the mechanism that handles each one.</p>
+        </div>
+
+        <div class="rel-table" role="table" aria-label="Problems, mechanisms and where they are implemented">
+          <div class="rel-row rel-headrow" role="row"><span role="columnheader">Problem</span><span role="columnheader">Mechanism</span><span role="columnheader">Where</span></div>
+          <div class="rel-row reveal" role="row"><b role="cell">The same request runs twice <span>(double click, webhook retry)</span></b><p role="cell">Jobs are unique on <code>(lead_id, request_id)</code>. A repeat request returns the existing job, and the workflow branches on its state instead of running again.</p><code role="cell">qualification_job.py, create_qualification_job, IF nodes</code></div>
+          <div class="rel-row reveal" role="row"><b role="cell">An automated run's outcome is unknown</b><p role="cell">Each run is a persisted job with a validated state machine (<code>queued → running → succeeded / retryable / failed</code>), attempt count, timestamps, linked result and last error. Invalid transitions return 409.</p><code role="cell">update_qualification_job</code></div>
+          <div class="rel-row reveal" role="row"><b role="cell">A retry writes a duplicate result</b><p role="cell">The result endpoint takes an <code>Idempotency-Key</code> and stores a SHA-256 hash of the canonical request. An identical replay returns the original (200); a different payload with the same key returns 409; a concurrent insert race is recovered.</p><code role="cell">create_qualification_result</code></div>
+        </div>
+
+        <figure class="media d04 reveal">
+          <p class="media-tag dg">Diagram · D04 Job processing and reliability</p>
+          <button class="zoom diagram-plate" type="button" data-lightbox="assets/Leadops2.0/diagrams/D04-job-processing-reliability.svg" data-title="D04 · Job processing and reliability" data-diagram>
+            <img src="assets/Leadops2.0/diagrams/D04-job-processing-reliability.svg" width="1600" height="1160" loading="lazy"
+                 alt="Job state machine (queued, running, succeeded, retryable, failed) with the real triggers, how a repeated request_id is handled, and duplicate-result prevention with an idempotency key and SHA-256 request hash. Transitions the API allows but no workflow uses are drawn dashed.">
+            <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+          </button>
+          <figcaption><strong>Honest about retries:</strong> once a job is <code>retryable</code>, re-sending the same <code>request_id</code> returns 409 from the workflow, so a new ID is required, and no scheduler re-runs jobs. The API allows <code>→ failed</code> and <code>retryable → running</code>, but neither workflow uses them; those paths are drawn dashed.</figcaption>
+        </figure>
+
+        <div class="rel-table" role="table" aria-label="Problems, mechanisms and where they are implemented (continued)">
+          <div class="rel-row reveal" role="row"><b role="cell">The model returns malformed or out-of-range output</b><p role="cell">Three layers of validation: the n8n Code node, the Pydantic schema and the database <code>CHECK</code> constraints. Nothing is written unless every check passes.</p><code role="cell">Validate Gemini Output, schemas/qualification.py, qualification_result.py</code></div>
+          <div class="rel-row reveal" role="row"><b role="cell">Partial writes</b><p role="cell">The result, the lead's score, tier and status, and the activity log are committed in one transaction.</p><code role="cell">create_qualification_result</code></div>
+          <div class="rel-row reveal" role="row"><b role="cell">Duplicate CRM contacts</b><p role="cell">HubSpot sync reuses the stored contact ID, otherwise searches for an exact email match before creating. A one-to-one mapping per lead is enforced, and the first-sync race is handled.</p><code role="cell">services/hubspot.py, integrations.py</code></div>
+          <div class="rel-row reveal" role="row"><b role="cell">Leaking data through errors</b><p role="cell">HubSpot errors keep only the HTTP status; response bodies, which may contain contact data, are never stored. ICP write failures roll back and return a generic 503.</p><code role="cell">hubspot.py, update_icp_profile</code></div>
+        </div>
+
+        <aside class="tests-card card reveal" aria-labelledby="tests-title">
+          <div class="tests-num"><b>63</b><span>automated backend tests<br>on an isolated SQLite database</span></div>
+          <div>
+            <h3 id="tests-title" class="sr-only">Test coverage</h3>
+            <ul class="test-bars" role="list">
+              <li style="--n:16"><span>Leads</span><b>16</b></li>
+              <li style="--n:14"><span>Phase 2 job and scoring contract</span><b>14</b></li>
+              <li style="--n:10"><span>HubSpot, mocked HTTP (incl. concurrent first sync)</span><b>10</b></li>
+              <li style="--n:6"><span>Activities</span><b>6</b></li>
+              <li style="--n:6"><span>Qualification and idempotency</span><b>6</b></li>
+              <li style="--n:4"><span>Models</span><b>4</b></li>
+              <li style="--n:4"><span>ICP and analytics</span><b>4</b></li>
+              <li style="--n:2"><span>Phase 1 contract</span><b>2</b></li>
+              <li style="--n:1"><span>Health</span><b>1</b></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 9. OPERATIONS AND ANALYTICS ================= -->
+    <section class="section band" id="operations" aria-labelledby="ops-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">08 · Operations and analytics</p>
+          <h2 id="ops-title">What ran, and what came out.</h2>
+          <p>The Operations view lists the latest persisted qualification jobs with lead, request ID, status, attempt count and an error flag, plus HubSpot sync counters (configured, synced, failed, pending), all read from the database. Analytics covers lead sources with conversion rates and aggregate qualification outcomes: result count, average score, average confidence, tier and prompt-version counts, and job outcomes.</p>
+        </div>
+        <div class="two-up">
+          <figure class="media reveal">
+            <p class="media-tag ss">Screenshot</p>
+            <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/operations-qualification-jobs.png" data-title="Operations · qualification jobs">
+              <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Operations</span></span>
+              <img src="assets/Leadops2.0/screenshots/operations-qualification-jobs.png" width="1902" height="901" loading="lazy"
+                   alt="Operations view listing ten succeeded qualification jobs with one attempt each, their request IDs and timestamps from 3 to 17 Nov 2026.">
+              <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+            </button>
+            <figcaption><strong>Operations:</strong> persisted qualification jobs with status and attempt count. All ten shown succeeded on the first attempt, so recovery is not demonstrated here. Request IDs such as <code>phase4-batch-001</code> are labels from manual test runs, not a batch feature.</figcaption>
+          </figure>
+          <figure class="media reveal">
+            <p class="media-tag ss">Screenshot</p>
+            <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/analytics-qualification-outcomes.png" data-title="Analytics · qualification outcomes">
+              <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Analytics</span></span>
+              <img src="assets/Leadops2.0/screenshots/analytics-qualification-outcomes.png" width="1910" height="907" loading="lazy"
+                   alt="Analytics view with two lead sources and qualification outcomes: 12 results, average score 49.67, average confidence 0.946, 0 failed jobs, prompt versions, and a note that no accuracy estimate is available.">
+              <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+            </button>
+            <figcaption><strong>Analytics:</strong> 12 results across 4 leads from repeated test runs; average score 49.67, average self-reported confidence 0.946. The 0% conversion and source names are artefacts of the test data.</figcaption>
+          </figure>
+        </div>
+        <p class="note-strip reveal"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>As the app itself states: <q>Operational summary only; no labeled evaluation dataset or accuracy estimate is available.</q></span></p>
+      </div>
+    </section>
+
+    <!-- ================= 10. HUBSPOT ================= -->
+    <section class="section" id="hubspot" aria-labelledby="hs-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">09 · HubSpot integration</p>
+          <h2 id="hs-title">CRM sync designed to avoid duplicates.</h2>
+          <p>LeadOps can push a lead to HubSpot as a contact, on demand, when a user clicks <b>Sync</b>. Only the backend holds the private-app token. The sync leaves a record of every outcome and follows three steps:</p>
+          <ol class="steps-inline">
+            <li>If the lead is already mapped, update that contact.</li>
+            <li>Otherwise, search HubSpot for an exact email match; if one exists, update it.</li>
+            <li>Only if neither applies, create a new contact.</li>
+          </ol>
+          <p>The mapping and status (<code>synced</code>, <code>failed</code> or <code>pending</code>, plus the last error and timestamp) are stored per lead and shown in the lead profile and the Operations view. Qualification scores and tier are not sent to HubSpot; only seven standard contact fields are.</p>
+        </div>
+
+        <div class="split-7-5 hs-split">
+          <figure class="media reveal">
+            <p class="media-tag dg">Diagram · D05 HubSpot synchronization</p>
+            <button class="zoom diagram-plate" type="button" data-lightbox="assets/Leadops2.0/diagrams/D05-hubspot-sync.svg" data-title="D05 · HubSpot synchronization" data-diagram>
+              <img src="assets/Leadops2.0/diagrams/D05-hubspot-sync.svg" width="1600" height="1240" loading="lazy"
+                   alt="Manual HubSpot sync flow: the user clicks Sync, the backend locks the lead and gets or creates its sync row, checks for a token (none means pending and HTTP 503), maps fields, then updates the mapped contact, updates an exact-email match or creates a contact; outcomes are synced with HTTP 200 or failed with HTTP 502, storing only the HTTP status.">
+              <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+            </button>
+            <figcaption><strong>D05:</strong> mapped ID → email match → create, with status recording and field mapping. HTTP 429 is recorded as failed and not retried.</figcaption>
+          </figure>
+          <div class="hs-side">
+            <figure class="media reveal">
+              <p class="media-tag ss">Screenshot · cropped</p>
+              <button class="zoom plate" type="button" data-lightbox="assets/Leadops2.0/screenshots/operations-hubspot-status.png" data-title="Operations · HubSpot synchronization panel">
+                <span class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>HubSpot synchronization</span></span>
+                <span class="crop" style="--iw:1900;--cx:350;--cy:272;--cw:1506;--ch:320">
+                  <img src="assets/Leadops2.0/screenshots/operations-hubspot-status.png" width="1900" height="903" loading="lazy"
+                       alt="HubSpot synchronization panel: Configuration Configured, Synced 0, Failed 0, Pending 0.">
+                </span>
+                <span class="zoom-hint" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> Enlarge</span>
+              </button>
+              <figcaption>A token is configured, but no sync has been run: 0 synced. "Configured" only means a token is present.</figcaption>
+            </figure>
+            <aside class="honest card reveal">
+              <h3><i class="fa-solid fa-flask" aria-hidden="true"></i> Tested with mocks, not live</h3>
+              <p>Ten automated tests cover field mapping, exact-email matching, mapped-contact updates, missing credentials, malformed responses, safe error recording, repeated syncs and concurrent first syncs, all against mocked HTTP responses. No sync has been run against a real HubSpot account. Webhook ingestion and reconciliation jobs are not implemented.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 11. ARCHITECTURE AND STACK ================= -->
+    <section class="section band" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">10 · Architecture and technology stack</p>
+          <h2 id="stack-title">Each layer does one job.</h2>
+        </div>
+        <div class="stack-grid">
+          <div class="table-scroll reveal" role="region" aria-label="Technology stack" tabindex="0">
+            <table class="stack">
+              <thead><tr><th scope="col">Layer</th><th scope="col">Technology</th><th scope="col">Role in LeadOps</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Frontend</th><td>React 19 + Vite 8</td><td>Single-page dashboard. Dev proxy routes <code>/api</code> to FastAPI and <code>/n8n</code> to n8n</td></tr>
+                <tr><th scope="row">API</th><td>FastAPI, Pydantic v2</td><td>20 REST operations (14 paths), validation, scoring, transactions</td></tr>
+                <tr><th scope="row">Persistence</th><td>PostgreSQL, SQLAlchemy 2</td><td>6 tables with CHECK constraints, unique indexes, JSONB</td></tr>
+                <tr><th scope="row">Migrations</th><td>Alembic</td><td>7 revisions, including a merge revision; single head</td></tr>
+                <tr><th scope="row">Orchestration</th><td>n8n</td><td>21-node qualification workflow + 3-node error workflow</td></tr>
+                <tr><th scope="row">AI</th><td>Google Gemini (<code>gemini-3.6-flash</code>)</td><td>Evidence extraction and component scoring only</td></tr>
+                <tr><th scope="row">CRM</th><td>HubSpot CRM v3 API via httpx</td><td>Outbound contact upsert</td></tr>
+                <tr><th scope="row">Testing</th><td>pytest, FastAPI TestClient</td><td>63 tests on isolated SQLite</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="flow-rules card reveal" aria-labelledby="flow-title">
+            <h3 id="flow-title">Data-flow rules</h3>
+            <ul role="list">
+              <li><span class="fr-from">Browser</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>FastAPI and the n8n webhook only</span></li>
+              <li><span class="fr-from">n8n</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>FastAPI and Gemini. No database access</span></li>
+              <li><span class="fr-from">FastAPI</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>The only component that talks to PostgreSQL and HubSpot</span></li>
+            </ul>
+            <a class="text-link" href="#solution">See the architecture diagram (D01) <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+          </aside>
+        </div>
+
+        <!-- D07 data model (inline SVG, built from the spec) -->
+        <figure class="media erd reveal">
+          <p class="media-tag dg">Diagram · D07 Data model</p>
+          <div class="diagram-plate erd-scroll" role="img" aria-labelledby="erd-cap">
+            <svg viewBox="0 0 980 470" width="980" height="470" aria-hidden="true" focusable="false">
+              <defs>
+                <marker id="crow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+                  <path d="M0 0 L11 6 L0 12 M11 0 L11 12" fill="none" stroke="#5F6670" stroke-width="1.5"/>
+                </marker>
+                <marker id="one" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+                  <path d="M8 0 L8 12 M11 0 L11 12" fill="none" stroke="#5F6670" stroke-width="1.5"/>
+                </marker>
+              </defs>
+              <g class="erd-lines" fill="none" stroke="#5F6670" stroke-width="1.5">
+                <path d="M372 175 H260" marker-end="url(#crow)"/>
+                <path d="M372 255 C320 255 320 330 260 330" marker-end="url(#crow)"/>
+                <path d="M608 175 H720" marker-end="url(#crow)"/>
+                <path d="M608 255 C660 255 660 330 720 330" marker-end="url(#one)"/>
+                <path d="M140 300 V258" stroke-dasharray="5 5" marker-end="url(#one)"/>
+              </g>
+              <g class="erd-tags" font-size="13" font-weight="600" fill="#5F6670">
+                <text x="316" y="166" text-anchor="middle">1 — n</text>
+                <text x="304" y="290" text-anchor="middle">1 — n</text>
+                <text x="664" y="166" text-anchor="middle">1 — n</text>
+                <text x="684" y="290" text-anchor="middle">1 — 1</text>
+                <text x="150" y="282">result_id (optional)</text>
+              </g>
+              <g class="erd-box">
+                <rect x="372" y="120" width="236" height="170" rx="12" fill="#EEF3F9" stroke="#1F5FA8" stroke-width="1.5"/>
+                <text x="392" y="152" font-size="17" font-weight="700" fill="#16191D">leads</text>
+                <text x="392" y="182" class="erd-f">email · unique lower(trim)</text>
+                <text x="392" y="206" class="erd-f">score · tier · status</text>
+                <text x="392" y="230" class="erd-f">qualification notes</text>
+                <text x="392" y="254" class="erd-f">contact fields</text>
+              </g>
+              <g class="erd-box">
+                <rect x="20" y="110" width="240" height="148" rx="12" fill="#fff" stroke="rgba(22,25,29,.2)" stroke-width="1.5"/>
+                <text x="40" y="142" font-size="16" font-weight="700" fill="#16191D">qualification_results</text>
+                <text x="40" y="170" class="erd-f">lead_id · B / A / N / T</text>
+                <text x="40" y="194" class="erd-f">total_score · tier · confidence</text>
+                <text x="40" y="218" class="erd-f">model · prompt_version</text>
+                <text x="40" y="240" class="erd-f">idempotency key + hash</text>
+              </g>
+              <g class="erd-box">
+                <rect x="20" y="300" width="240" height="130" rx="12" fill="#fff" stroke="rgba(22,25,29,.2)" stroke-width="1.5"/>
+                <text x="40" y="332" font-size="16" font-weight="700" fill="#16191D">qualification_jobs</text>
+                <text x="40" y="360" class="erd-f">unique (lead_id, request_id)</text>
+                <text x="40" y="384" class="erd-f">status · attempt_count</text>
+                <text x="40" y="408" class="erd-f">result_id · last error</text>
+              </g>
+              <g class="erd-box">
+                <rect x="720" y="120" width="240" height="110" rx="12" fill="#fff" stroke="rgba(22,25,29,.2)" stroke-width="1.5"/>
+                <text x="740" y="152" font-size="16" font-weight="700" fill="#16191D">lead_activities</text>
+                <text x="740" y="180" class="erd-f">lead_id · activity type</text>
+                <text x="740" y="204" class="erd-f">JSON metadata · timestamp</text>
+              </g>
+              <g class="erd-box">
+                <rect x="720" y="270" width="240" height="124" rx="12" fill="#fff" stroke="rgba(22,25,29,.2)" stroke-width="1.5"/>
+                <text x="740" y="302" font-size="16" font-weight="700" fill="#16191D">hubspot_syncs</text>
+                <text x="740" y="330" class="erd-f">lead_id · unique</text>
+                <text x="740" y="354" class="erd-f">HubSpot contact ID · status</text>
+                <text x="740" y="378" class="erd-f">last error · timestamp</text>
+              </g>
+              <g class="erd-box">
+                <rect x="372" y="340" width="236" height="90" rx="12" fill="#FBFAF7" stroke="rgba(22,25,29,.2)" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <text x="392" y="372" font-size="16" font-weight="700" fill="#16191D">icp_profiles</text>
+                <text x="392" y="400" class="erd-f">standalone · key = "default"</text>
+              </g>
+              <text x="20" y="40" font-size="20" font-weight="700" fill="#16191D">Data model</text>
+              <text x="20" y="66" font-size="14" fill="#5F6670">Six tables. Field labels are summaries, not the full schema.</text>
+            </svg>
+          </div>
+          <figcaption id="erd-cap"><strong>D07:</strong> <code>leads</code> at the centre with one-to-many <code>qualification_results</code>, <code>qualification_jobs</code> and <code>lead_activities</code>; <code>qualification_jobs.result_id</code> optionally links a job to its result; <code>hubspot_syncs</code> is one-to-one with a lead (unique <code>lead_id</code>); <code>icp_profiles</code> stands alone with key <code>default</code>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= 12. BUILDING IT ================= -->
+    <section class="section" id="building" aria-labelledby="build-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">11 · Building it</p>
+          <h2 id="build-title">How the project evolved.</h2>
+        </div>
+
+        <figure class="media reveal">
+          <p class="media-tag dg">Diagram · D08 Development timeline</p>
+          <ol class="phases" role="list">
+            <li><span class="ph">Phase 0</span><span class="pd">13 Oct</span><p>Backend foundation: models, migrations, lead/activity/qualification APIs, first tests</p></li>
+            <li><span class="ph">Phase 1</span><span class="pd">14–15 Oct</span><p>n8n → Gemini → FastAPI contract; first React dashboard</p></li>
+            <li><span class="ph">Phase 2</span><span class="pd">23 Oct</span><p>Backend-owned scoring, persisted jobs, hardened workflow, error workflow</p><span class="chip accent">47 tests</span></li>
+            <li><span class="ph">Phase 3</span><span class="pd">29 Oct</span><p>HubSpot integration, lead profile, Operations view, Docker scaffold</p></li>
+            <li><span class="ph">Phase 4</span><span class="pd">31 Oct</span><p>ICP settings, source analytics, qualification report</p><span class="chip accent">62 tests</span></li>
+            <li><span class="ph">Final</span><span class="pd">Nov</span><p>Job-state branching in the workflow, race-safe HubSpot sync, live end-to-end run</p><span class="chip accent">63 tests</span></li>
+          </ol>
+          <figcaption>Test count across the build: 33 → 47 → 50 → 62 → 63.</figcaption>
+        </figure>
+
+        <div class="challenges">
+          <article class="card reveal">
+            <p class="eyebrow">Challenge 1</p>
+            <h3>Making n8n and the API understand each other</h3>
+            <p><b>What happened.</b> The HTTP node sometimes returned a raw response stream, and Gemini's JSON arrived wrapped in different ways.</p>
+            <p><b>How it was resolved.</b> The workflow decodes the stream bytes and searches recursively for the BANT object before validating it.</p>
+          </article>
+          <article class="card reveal">
+            <p class="eyebrow">Challenge 2</p>
+            <h3>"The dashboard isn't showing up."</h3>
+            <p><b>What happened.</b> New dashboard work initially didn't appear in the UI.</p>
+            <p><b>How it was resolved.</b> I traced the entry point (<code>main.jsx → App.jsx →</code> views), confirmed the wiring, then verified all five views visually in a browser against live data.</p>
+          </article>
+          <article class="card reveal">
+            <p class="eyebrow">Challenge 3</p>
+            <h3>A race nobody had hit yet</h3>
+            <p><b>What happened.</b> A review found that two simultaneous first syncs for the same lead could crash one request, because a lock can't be taken on a row that doesn't exist yet.</p>
+            <p><b>How it was resolved.</b> The code now locks the lead and recovers from the unique-constraint conflict, and a threaded test proves both requests succeed.</p>
+          </article>
+          <article class="card reveal">
+            <p class="eyebrow">Challenge 4</p>
+            <h3>Knowing when to stop debugging Docker</h3>
+            <p><b>What happened.</b> The Compose stack failed on an Alembic path mismatch inside the container.</p>
+            <p><b>How it was resolved.</b> I deliberately validated the system through the local environment instead, and documented Docker as unvalidated rather than claiming it works.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 13. VALIDATION AND STATUS ================= -->
+    <section class="section band" id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <div class="section-head reveal" id="validation">
+          <p class="eyebrow accent">12 · Validation and project status</p>
+          <h2 id="status-title">What was verified, and what wasn't.</h2>
+        </div>
+        <div class="status-grid">
+          <div class="reveal">
+            <h3 class="sub-title">What was verified</h3>
+            <div class="table-scroll" role="region" aria-label="Verification evidence" tabindex="0">
+              <table class="evidence-table">
+                <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">When</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Backend test suite</th><td>63 passed</td><td>Re-run 30 Nov 2026</td></tr>
+                  <tr><th scope="row">HubSpot integration tests (mocked HTTP)</th><td>10 passed</td><td>Re-run 30 Nov 2026</td></tr>
+                  <tr><th scope="row">React production build</th><td>Passed (Vite 8.3.4)</td><td>Re-run 30 Nov 2026</td></tr>
+                  <tr><th scope="row">Database migrations</th><td>Single Alembic head; local PostgreSQL at head</td><td>30 Nov / 17 Nov 2026</td></tr>
+                  <tr><th scope="row">Live qualification from the dashboard</th><td>Synthetic lead scored 100/100 hot; job succeeded after 1 attempt</td><td>17 Nov 2026</td></tr>
+                  <tr><th scope="row">Three synthetic BANT scenarios + idempotent replay</th><td>20/20 checks passed</td><td>3 Nov 2026</td></tr>
+                  <tr><th scope="row">All five dashboard views rendered against the live API</th><td>Verified in browser</td><td>8 and 17 Nov 2026</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="limits reveal">
+            <h3 class="sub-title">Known limitations</h3>
+            <ul role="list">
+              <li>No authentication or workspace authorization. The app is designed to run locally.</li>
+              <li>HubSpot sync is manually triggered and has been tested only with mocked responses. No live CRM write has been made.</li>
+              <li>Retrying a failed job needs a new <code>request_id</code>: the same ID returns 409, and no scheduler re-runs jobs.</li>
+              <li>The workflow doesn't use every job state the API supports (<code>failed</code>, <code>retryable → running</code>).</li>
+              <li>The error workflow hasn't been exercised by fault injection, and concurrent qualification requests are untested.</li>
+              <li>"Local services" and "Local environment" in the UI are static labels, not live health checks.</li>
+              <li>No labelled evaluation dataset: scores and the model's self-reported confidence are not accuracy measures.</li>
+              <li>Not publicly deployed: no TLS, production monitoring or deployment pipeline.</li>
+              <li>The Docker Compose configuration has a known migration-path issue and is not validated.</li>
+              <li>Not implemented: follow-up sending, batch/CSV import, HubSpot webhooks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 14. CLOSING ================= -->
+    <section class="section closing" aria-labelledby="close-title">
+      <div class="wrap-text reveal">
+        <p class="eyebrow accent">Closing</p>
+        <h2 id="close-title">Less about any single technology than how they fit together.</h2>
+        <p class="lead">A React interface, a typed FastAPI backend, a constrained PostgreSQL schema, an n8n workflow and a large language model each do one job, connected by explicit contracts, idempotency keys and persisted state. The model contributes what it is good at, reading messy notes and surfacing evidence, while the decisions that need to be consistent and auditable stay in code.</p>
+        <div class="cs-actions">
+          <a class="btn btn-primary" href="https://github.com/AlyyanAhmed21/leadops-ai-2.0" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub repository</a>
+          <a class="btn btn-ghost" href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to projects</a>
+        </div>
+      </div>
+      <div class="wrap">
+        <a class="next-project" href="ai-operations-hub.html">
+          <span class="eyebrow">Next project</span>
+          <span class="np-title">AI Operations Hub</span>
+          <span class="np-desc">Multi-agent routing with LangGraph, document-grounded RAG and human-reviewed escalation.</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Alyyan Ahmed · LeadOps AI 2.0 case study</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#projects">All projects</a></li>
+        <li><a href="assets/Alyyan_Ahmed_Resume.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="#top">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+  <script src="leadops-ai.js" defer></script>
+</body>
+</html>

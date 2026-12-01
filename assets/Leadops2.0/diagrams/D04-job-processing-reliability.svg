@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" role="img" aria-labelledby="t d">
+  <title id="t">LeadOps AI 2.0 job processing and reliability</title>
+  <desc id="d">Qualification job state machine enforced by the API, how a repeated request_id is handled by the workflow, and how duplicate qualification results are prevented. Retrying a job marked retryable with the same request_id returns HTTP 409; a new request_id is required. There is no automatic re-execution.</desc>
+  <defs>
+    <style>
+      .f{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
+      .m{font-family:Consolas,"SF Mono",Menlo,monospace}
+      .title{font-size:30px;font-weight:700;fill:#1C2025}
+      .sub{font-size:16px;font-weight:500;fill:#4B535D}
+      .tag{font-size:11.5px;font-weight:700;letter-spacing:.09em;fill:#67707B}
+      .h{font-size:21px;font-weight:700;fill:#1C2025}
+      .b{font-size:14.5px;font-weight:500;fill:#3B424B}
+      .bb{font-size:14.5px;font-weight:700;fill:#1C2025}
+      .st{font-size:18px;font-weight:700;fill:#1C2025}
+      .sts{font-size:12.5px;font-weight:600;fill:#5A6270}
+      .pill{fill:#FFFFFF;stroke:#A9BCD3;stroke-width:1.8}
+      .pillA{fill:#EEF3F9;stroke:#2E5C93;stroke-width:1.8}
+      .pillT{fill:#FFFFFF;stroke:#6E7885;stroke-width:1.8}
+      .card{fill:#FFFFFF;stroke:#D2D8DF;stroke-width:1.5}
+      .core{fill:#EEF3F9;stroke:#A9BCD3;stroke-width:1.5}
+      .la{fill:none;stroke:#2E5C93;stroke-width:2.2}
+      .lg{fill:none;stroke:#6E7885;stroke-width:1.8}
+      .ld{fill:none;stroke:#8C99A9;stroke-width:1.8;stroke-dasharray:7 5}
+      .lbl{font-size:13.5px;font-weight:600;fill:#2E5C93;paint-order:stroke;stroke:#F7F6F3;stroke-width:7px;stroke-linejoin:round}
+      .lblg{font-size:13.5px;font-weight:600;fill:#4B535D;paint-order:stroke;stroke:#F7F6F3;stroke-width:7px;stroke-linejoin:round}
+      .lblm{font-size:13px;fill:#5A6270;paint-order:stroke;stroke:#F7F6F3;stroke-width:7px;stroke-linejoin:round}
+      .row{fill:#F7F8FA}
+      .code{font-size:13.5px;fill:#1C2025}
+      .r200{fill:#2E5C93}
+      .warn{fill:#F7EEDD;stroke:#DDBF8A;stroke-width:1.5}
+      .wt{font-size:14px;font-weight:500;fill:#5C4210}
+      .wh{font-size:14.5px;font-weight:700;fill:#8A5A12}
+    </style>
+    <marker id="aA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2E5C93"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6E7885"/></marker>
+    <marker id="aL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8C99A9"/></marker>
+  </defs>
+  <rect width="1600" height="1160" fill="#F7F6F3"/>
+  <g class="f">
+    <text x="60" y="68" class="title">Job processing and reliability</text>
+    <text x="60" y="100" class="sub">State machine enforced by PATCH /leads/{id}/qualification-jobs/{job_id}. Any transition not drawn here is rejected with HTTP 409 "Invalid job transition".</text>
+
+    <text x="60" y="152" class="tag">QUALIFICATION JOB STATES</text>
+
+    <!-- start -->
+    <circle cx="70" cy="320" r="9" fill="#1C2025"/>
+    <path d="M79 320 H122" class="lg" marker-end="url(#aG)"/>
+    <text x="64" y="270" class="lblm">created by</text>
+    <text x="64" y="288" class="m lblm">POST …/jobs</text>
+
+    <!-- states -->
+    <rect x="130" y="290" width="170" height="60" rx="30" class="pill"/>
+    <text x="215" y="326" class="st" text-anchor="middle">queued</text>
+
+    <rect x="500" y="290" width="170" height="60" rx="30" class="pillA"/>
+    <text x="585" y="326" class="st" text-anchor="middle">running</text>
+
+    <rect x="930" y="180" width="190" height="60" rx="30" class="pillT"/>
+    <text x="1025" y="216" class="st" text-anchor="middle">succeeded</text>
+    <text x="1025" y="262" class="sts" text-anchor="middle">terminal · result_id linked</text>
+
+    <rect x="930" y="400" width="190" height="60" rx="30" class="pill"/>
+    <text x="1025" y="436" class="st" text-anchor="middle">retryable</text>
+
+    <rect x="1360" y="290" width="170" height="60" rx="30" class="pillT"/>
+    <text x="1445" y="326" class="st" text-anchor="middle">failed</text>
+    <text x="1458" y="378" class="sts">terminal</text>
+
+    <!-- queued -> running -->
+    <path d="M300 320 H492" class="la" marker-end="url(#aA)"/>
+    <text x="400" y="306" class="lbl" text-anchor="middle">n8n: Mark Job Running</text>
+    <text x="400" y="342" class="lblm" text-anchor="middle">attempt_count + 1</text>
+
+    <!-- running self loop -->
+    <path d="M560 290 C 545 225, 625 225, 610 288" class="lg" marker-end="url(#aG)"/>
+    <text x="585" y="196" class="lblm" text-anchor="middle">repeat "running" callback:</text>
+    <text x="585" y="214" class="lblm" text-anchor="middle">no extra attempt counted</text>
+
+    <!-- running -> succeeded -->
+    <path d="M670 305 L922 222" class="la" marker-end="url(#aA)"/>
+    <text x="760" y="238" class="lbl" text-anchor="middle">n8n: Mark Job Succeeded</text>
+
+    <!-- running -> retryable -->
+    <path d="M670 336 L922 418" class="la" marker-end="url(#aA)"/>
+    <text x="740" y="414" class="lbl" text-anchor="middle">NA10 error workflow</text>
+    <text x="740" y="434" class="lblm" text-anchor="middle">+ last_error</text>
+
+    <!-- retryable -> running (allowed, not routed) -->
+    <path d="M930 448 C 800 520, 660 470, 625 358" class="ld" marker-end="url(#aL)"/>
+    <text x="760" y="498" class="lblm" text-anchor="middle">allowed by API · workflow never routes it</text>
+
+    <!-- -> failed bus -->
+    <path d="M215 350 V560" class="ld"/>
+    <path d="M555 350 V560" class="ld"/>
+    <path d="M1025 460 V560" class="ld"/>
+    <path d="M215 560 H1445 V358" class="ld" marker-end="url(#aL)"/>
+    <text x="830" y="584" class="lblm" text-anchor="middle">queued / running / retryable → failed: allowed by the API, but no workflow sets this state</text>
+
+    <!-- Section B: repeated request_id -->
+    <rect x="60" y="630" width="720" height="440" rx="14" class="card"/>
+    <text x="86" y="664" class="tag">DUPLICATE REQUESTS</text>
+    <text x="86" y="696" class="h">Same (lead_id, request_id) sent again</text>
+    <text x="86" y="726" class="b">POST …/qualification-jobs returns the existing job; no new row.</text>
+    <text x="86" y="748" class="b">The workflow then branches on that job's status:</text>
+    <rect x="86" y="766" width="668" height="36" class="row"/>
+    <text x="102" y="790" class="bb">Existing status</text><text x="330" y="790" class="bb">Workflow response</text>
+    <text x="102" y="828" class="m code">succeeded</text><text x="330" y="828" class="b">existing result_id returned, nothing re-runs</text>
+    <text x="102" y="860" class="m code">running</text><text x="330" y="860" class="b">HTTP 202 "already running", no duplicate run</text>
+    <text x="102" y="892" class="m code">queued</text><text x="330" y="892" class="b">qualification runs</text>
+    <text x="102" y="924" class="m code">retryable · failed</text><text x="330" y="924" class="b" font-weight="700" fill="#8A5A12">HTTP 409 "not runnable", no retry</text>
+    <rect x="86" y="950" width="668" height="96" rx="10" class="warn"/>
+    <text x="104" y="976" class="wh">To retry after a failure, send a new request_id.</text>
+    <text x="104" y="1000" class="wt">The dashboard already does this: every Qualify click sends</text>
+    <text x="104" y="1022" class="wt">request_id = dashboard-‹lead›-‹timestamp›, so each click is a new job.</text>
+
+    <!-- Section C: duplicate results -->
+    <rect x="820" y="630" width="720" height="440" rx="14" class="core"/>
+    <text x="846" y="664" class="tag" fill="#2E5C93">DUPLICATE RESULT PREVENTION</text>
+    <text x="846" y="696" class="h">POST …/qualification-results</text>
+    <text x="846" y="730" class="bb">Idempotency-Key</text>
+    <text x="846" y="754" class="m code">leadops-‹lead_id›-‹request_id›</text>
+    <text x="846" y="786" class="b">API stores the key plus a SHA-256 hash of { lead_id, payload }.</text>
+    <path d="M846 812 H1514" stroke="#C9D6E5" stroke-width="1"/>
+    <text x="846" y="842" class="b">same key, same payload</text><text x="1150" y="842" class="bb">→ 200, original result</text>
+    <text x="846" y="872" class="b">same key, different payload</text><text x="1150" y="872" class="bb">→ 409 conflict</text>
+    <text x="846" y="902" class="b">concurrent insert, same key</text><text x="1150" y="902" class="bb">→ unique index; reload</text>
+    <text x="1150" y="924" class="bb">   the winning row</text>
+    <path d="M846 948 H1514" stroke="#C9D6E5" stroke-width="1"/>
+    <text x="846" y="978" class="bb">Retries that actually exist</text>
+    <text x="846" y="1002" class="b">n8n HTTP nodes retry transient failures (max 3 tries).</text>
+    <text x="846" y="1026" class="b">No scheduler or worker re-runs jobs automatically.</text>
+    <text x="846" y="1050" class="b">Result, lead update and activity commit in one transaction.</text>
+  </g>
+</svg>

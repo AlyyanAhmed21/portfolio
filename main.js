@@ -1,203 +1,232 @@
-const SKILL_ICON_MAP = {
-    'XGBoost': 'fas fa-cogs',
-    'LightGBM': 'fas fa-cogs',
-    'Random Forest': 'fas fa-tree',
-    'SVM': 'fas fa-sliders-h',
-    'Regression': 'fas fa-chart-line',
-    'scikit-learn': 'fas fa-database',
-    'PyTorch': 'fab fa-python',
-    'TensorFlow': 'fas fa-microchip',
-    'Keras': 'fas fa-microchip',
-    'Neural Networks': 'fas fa-brain',
-    'Vision Transformers': 'fas fa-eye',
-    'PINNs': 'fas fa-atom',
-    'LangCommunity': 'fas fa-robot',
-    'RAG': 'fas fa-book-open',
-    'Hugging Face Transformers': 'fas fa-face-smile',
-    'GPT / Llama 3': 'fas fa-comment-dots',
-    'Prompt Engineering': 'fas fa-bolt',
-    'FAISS / Pinecone': 'fas fa-search',
-    'OpenCV': 'fas fa-camera',
-    'YOLOv5 / v8': 'fas fa-bullseye',
-    'Object Detection': 'fas fa-eye',
-    'Image Classification': 'fas fa-image',
-    'Diffusion Models': 'fas fa-wand-magic-sparkles',
-    'Pandas': 'fas fa-table',
-    'NumPy': 'fas fa-cubes',
-    'Feature Engineering': 'fas fa-chart-bar',
-    'Time-Series Analysis': 'fas fa-wave-square',
-    'Signal Processing': 'fas fa-signal',
-    'Data Visualization': 'fas fa-chart-pie',
-    'Docker': 'fab fa-docker',
-    'MLflow': 'fas fa-box-archive',
-    'DVC': 'fas fa-database',
-    'CI/CD': 'fas fa-screwdriver-wrench',
-    'FastAPI': 'fas fa-server',
-    'Model Serving': 'fas fa-cloud',
-    'n8n': 'fas fa-robot',
-    'Make': 'fas fa-gears',
-    'Multi-Agentic Systems': 'fas fa-layer-group',
-    'Workflow Automation': 'fas fa-play-circle',
-    'Python': 'fab fa-python',
-    'SQL': 'fas fa-database',
-    'C': 'fas fa-code',
-    'C++': 'fas fa-code',
-    'JavaScript': 'fab fa-js-square'
-};
+/* Homepage behaviour. Shared nav / reveal / lightbox live in js/site.js.
+   - Hero: plot crosshair over the WebGL latent landscape (js/backdrop.js)
+   - About: 3D tilt on the identity card stack
+   - Skills: capability map tabs linked to the pipeline strip
+   - Projects: spatial carousel on top of native scroll-snap */
+(function () {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-const SKILL_GROUPS = {
-    'Machine Learning & AI': ['XGBoost', 'LightGBM', 'Random Forest', 'SVM', 'Regression', 'scikit-learn'],
-    'Deep Learning': ['PyTorch', 'TensorFlow', 'Keras', 'Neural Networks', 'Vision Transformers', 'PINNs'],
-    'LLMs & NLP': ['LangCommunity', 'RAG', 'Hugging Face Transformers', 'GPT / Llama 3', 'Prompt Engineering', 'FAISS / Pinecone'],
-    'Computer Vision': ['OpenCV', 'YOLOv5 / v8', 'Object Detection', 'Image Classification', 'Diffusion Models'],
-    'Data Science & Visualization': ['Pandas', 'NumPy', 'Feature Engineering', 'Time-Series Analysis', 'Signal Processing', 'Data Visualization'],
-    'MLOps & Deployment': ['Docker', 'MLflow', 'DVC', 'CI/CD', 'FastAPI', 'Model Serving'],
-    'Automation': ['n8n', 'Make', 'Multi-Agentic Systems', 'Workflow Automation'],
-    'Programming Languages': ['Python', 'SQL', 'C', 'C++', 'JavaScript']
-};
+  /* =================================================================
+     HERO: plot-style crosshair reading the cursor as a latent coordinate
+     ================================================================= */
+  function initCrosshair() {
+    const hero = document.getElementById('hero');
+    const chip = hero && hero.querySelector('.pchip');
+    if (!hero || !chip || !finePointer) return;
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      if (e.target.closest('a, button')) { hero.classList.remove('tracking'); return; }
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      hero.style.setProperty('--cx', x + 'px');
+      hero.style.setProperty('--cy', y + 'px');
+      const zx = (x / r.width) * 2 - 1, zy = 1 - (y / r.height) * 2;
+      const f = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+      chip.textContent = `z = (${f(zx)}, ${f(zy)})`;
+      hero.classList.add('tracking');
+    });
+    hero.addEventListener('pointerleave', () => hero.classList.remove('tracking'));
+  }
 
-document.addEventListener('DOMContentLoaded', () => {
-    if (window.AOS) {
-        AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 50
-        });
+  /* =================================================================
+     ABOUT: tilt the identity stack toward the pointer
+     ================================================================= */
+  function initTilt() {
+    if (reduceMotion || !finePointer) return;
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      const k = 14;
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--rx', (((e.clientX - r.left) / r.width - 0.5) * k).toFixed(2));
+        el.style.setProperty('--ry', ((0.5 - (e.clientY - r.top) / r.height) * k * 0.7).toFixed(2));
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', 0); el.style.setProperty('--ry', 0); });
+    });
+  }
+
+  /* =================================================================
+     SKILLS: capability map
+     ================================================================= */
+  function initCapabilityMap() {
+    const tabs = Array.from(document.querySelectorAll('.cap-tabs [role="tab"]'));
+    const stages = Array.from(document.querySelectorAll('.pipeline [data-stage]'));
+    if (!tabs.length) return;
+    const panelFor = tab => document.getElementById(tab.getAttribute('aria-controls'));
+    const select = (tab, { focus = false, animate = true } = {}) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = panelFor(t);
+        if (!panel) return;
+        panel.hidden = !on;
+        panel.classList.remove('enter');
+        if (on && animate && !reduceMotion) { void panel.offsetWidth; panel.classList.add('enter'); }
+      });
+      const lit = (tab.getAttribute('data-stages') || '').split(/\s+/);
+      stages.forEach(s => s.classList.toggle('lit', lit.includes(s.getAttribute('data-stage'))));
+      if (focus) { tab.focus(); tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        let next = null;
+        if (e.key in keys) next = tabs[(i + keys[e.key] + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, { focus: true }); }
+      });
+    });
+    select(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0], { animate: false });
+  }
+
+  /* =================================================================
+     PROJECTS: spatial carousel
+     ================================================================= */
+  function initCarousel() {
+    const root = document.querySelector('.carousel');
+    if (!root) return;
+    const track = root.querySelector('.car-track');
+    const all = Array.from(track.querySelectorAll('.slide'));
+    const prev = root.querySelector('[data-car="prev"]');
+    const next = root.querySelector('[data-car="next"]');
+    const dotsBox = root.querySelector('.car-dots');
+    const count = root.querySelector('.car-count');
+    let visible = all.slice();
+    let active = 0;
+    let ticking = false;
+
+    const name = s => s.querySelector('h3').textContent.trim();
+
+    function buildDots() {
+      dotsBox.innerHTML = '';
+      visible.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Show project ${i + 1}: ${name(s)}`);
+        b.addEventListener('click', () => go(i));
+        dotsBox.appendChild(b);
+      });
     }
 
-    initGitHubStats();
-    initSkillWheel();
-});
-
-async function initGitHubStats() {
-    const reposEl = document.getElementById('stat-public-repos');
-    const commitsEl = document.getElementById('stat-commits-year');
-    const contribsEl = document.getElementById('stat-contribs-year');
-    if (!reposEl || !commitsEl || !contribsEl) return;
-
-    const apiBase = window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
-
-    try {
-        const res = await fetch(`${apiBase}/github-stats`);
-        if (!res.ok) throw new Error('github stats request failed');
-        const data = await res.json();
-
-        animateCounter(reposEl, Number(data.publicRepos || 0), '');
-        animateCounter(commitsEl, Number(data.totalCommits || 0), '');
-        animateCounter(contribsEl, Number(data.contributionsLastYear || 0), '');
-    } catch (err) {
-        reposEl.textContent = '--';
-        commitsEl.textContent = '--';
-        contribsEl.textContent = '--';
+    function targetLeft(slide) { return slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2; }
+    function go(i, smooth = true) {
+      i = clamp(i, 0, visible.length - 1);
+      track.scrollTo({ left: targetLeft(visible[i]), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
     }
-}
 
-function animateCounter(el, target, suffix) {
-    const start = 0;
-    const duration = 1200;
-    const t0 = performance.now();
+    function update() {
+      ticking = false;
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bestD = Infinity;
+      visible.forEach((s, i) => {
+        const step = s.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 32);
+        const d = (s.offsetLeft + s.offsetWidth / 2 - mid) / step;
+        const ad = Math.min(Math.abs(d), 1.6);
+        if (!reduceMotion) {
+          s.style.setProperty('--rot', `${clamp(d, -1.6, 1.6) * -13}deg`);
+          s.style.setProperty('--sc', (1 - ad * 0.09).toFixed(3));
+          s.style.setProperty('--op', (1 - ad * 0.42).toFixed(3));
+        }
+        if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+      });
+      if (best !== active || !root.dataset.ready) setActive(best);
+    }
+    function setActive(i) {
+      active = i; root.dataset.ready = '1';
+      all.forEach(s => { if (s.hidden) s.classList.remove('is-active'); });
+      visible.forEach((s, k) => {
+        const on = k === i;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-label', `${k + 1} of ${visible.length}: ${name(s)}`);
+      });
+      Array.from(dotsBox.children).forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+      count.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${String(visible.length).padStart(2, '0')}`;
+      prev.disabled = i === 0;
+      next.disabled = i === visible.length - 1;
+    }
+    const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
 
-    const tick = now => {
-        const progress = Math.min(1, (now - t0) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(start + (target - start) * eased);
-        el.textContent = `${current}${suffix}`;
-        if (progress < 1) requestAnimationFrame(tick);
-    };
-
-    requestAnimationFrame(tick);
-}
-
-
-function initSkillWheel() {
-    const overlay = document.getElementById('skill-wheel-overlay');
-    const panel = overlay ? overlay.querySelector('.skill-wheel-panel') : null;
-    const titleEl = document.getElementById('skill-wheel-title');
-    const ring = document.getElementById('skill-wheel-ring');
-    const orbs = Array.from(document.querySelectorAll('.skill-orb'));
-    if (!overlay || !panel || !titleEl || !ring || !orbs.length) return;
-
-    let active = null;
-
-    const closeWheel = () => {
-        active = null;
-        overlay.classList.remove('open');
-        overlay.setAttribute('aria-hidden', 'true');
-        ring.innerHTML = '';
-    };
-
-    const renderNodes = skills => {
-        ring.innerHTML = '';
-        const count = skills.length;
-        const panelRect = panel.getBoundingClientRect();
-        const radius = Math.max(120, Math.min(205, Math.min(panelRect.width, panelRect.height) * 0.31));
-
-        skills.forEach((label, i) => {
-            const angle = (-Math.PI / 2) + ((Math.PI * 2) * i / count);
-            const x = Math.cos(angle) * radius;
-            const y = Math.sin(angle) * radius;
-
-            const node = document.createElement('div');
-            node.className = 'skill-node';
-            node.style.setProperty('--x', `${x}px`);
-            node.style.setProperty('--y', `${y}px`);
-            node.style.setProperty('--delay', `${i * 40}ms`);
-
-            const iconWrap = document.createElement('span');
-            iconWrap.className = 'skill-node-icon';
-            const icon = document.createElement('i');
-            icon.className = SKILL_ICON_MAP[label] || 'fas fa-circle-dot';
-            iconWrap.appendChild(icon);
-
-            const text = document.createElement('span');
-            text.className = 'skill-node-label';
-            text.textContent = label;
-
-            node.appendChild(iconWrap);
-            node.appendChild(text);
-            ring.appendChild(node);
-        });
-    };
-
-    const openWheel = group => {
-        const skills = SKILL_GROUPS[group];
-        if (!skills) return;
-        active = group;
-        titleEl.textContent = group;
-        renderNodes(skills);
-        overlay.classList.add('open');
-        overlay.setAttribute('aria-hidden', 'false');
-    };
-
-    const autoCloseByRadius = evt => {
-        if (!active || !overlay.classList.contains('open')) return;
-        const rect = panel.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = evt.clientX - cx;
-        const dy = evt.clientY - cy;
-        const dist = Math.hypot(dx, dy);
-        const closeRadius = Math.min(rect.width, rect.height) * 0.58;
-        if (dist > closeRadius) closeWheel();
-    };
-
-    orbs.forEach(orb => {
-        const group = orb.getAttribute('data-skill-group');
-        orb.addEventListener('click', () => openWheel(group));
+    track.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    prev.addEventListener('click', () => go(active - 1));
+    next.addEventListener('click', () => go(active + 1));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0); }
+      else if (e.key === 'End') { e.preventDefault(); go(visible.length - 1); }
     });
 
-    overlay.addEventListener('pointermove', autoCloseByRadius);
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && overlay.classList.contains('open')) closeWheel();
-    });
-    overlay.addEventListener('click', e => {
-        if (e.target === overlay) closeWheel();
+    // Clicking (or tabbing into) a side card brings it to the centre first.
+    let dragMoved = false;
+    track.addEventListener('click', e => {
+      if (dragMoved) { e.preventDefault(); e.stopPropagation(); dragMoved = false; return; }
+      const s = e.target.closest('.slide');
+      if (!s) return;
+      const i = visible.indexOf(s);
+      if (i !== active) { e.preventDefault(); go(i); }
+    }, true);
+    track.addEventListener('focusin', e => {
+      const s = e.target.closest('.slide');
+      if (s && visible.indexOf(s) !== active) go(visible.indexOf(s));
     });
 
-    window.addEventListener('resize', () => {
-        if (!active || !overlay.classList.contains('open')) return;
-        renderNodes(SKILL_GROUPS[active] || []);
+    // Mouse drag (touch and trackpads scroll natively).
+    let startX = 0, startLeft = 0, down = false, dragStartActive = 0;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; dragMoved = false; startX = e.clientX; startLeft = track.scrollLeft; dragStartActive = active;
     });
-}
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!dragMoved && Math.abs(dx) > 6) { dragMoved = true; track.classList.add('dragging'); }
+      if (dragMoved) track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (track.classList.contains('dragging')) {
+        track.classList.remove('dragging');
+        const dx = track.scrollLeft - startLeft;
+        const startIdx = dragStartActive;
+        let target = active;
+        if (target === startIdx && Math.abs(dx) > 60) target += dx > 0 ? 1 : -1;
+        go(target);
+        setTimeout(() => { dragMoved = false; }, 0);
+      }
+    });
 
+    // Filters
+    const filters = Array.from(document.querySelectorAll('.filter'));
+    function applyFilter(f) {
+      filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+      all.forEach(s => { s.hidden = !(f === 'all' || (s.dataset.cats || '').split(/\s+/).includes(f)); });
+      visible = all.filter(s => !s.hidden);
+      buildDots();
+      root.dataset.ready = '';
+      track.scrollLeft = 0;
+      requestAnimationFrame(() => { go(0, false); update(); });
+    }
+    filters.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+
+    // Deep links from the skills section (data-goto="<slide id>")
+    document.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', () => {
+      const id = a.getAttribute('data-goto');
+      if (visible.every(s => s.dataset.id !== id)) applyFilter('all');
+      setTimeout(() => go(visible.findIndex(s => s.dataset.id === id)), 350);
+    }));
+
+    buildDots();
+    requestAnimationFrame(() => { go(0, false); update(); });
+  }
+
+  const run = () => { initCrosshair(); initTilt(); initCapabilityMap(); initCarousel(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();

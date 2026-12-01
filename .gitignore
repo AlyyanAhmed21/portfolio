@@ -18,3 +18,16 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
+
+# Deployment / tooling
+.vercel/
+.claude/
+*.tmp
+*.bak
+
+# Redesign working backups (not part of the site)
+reports/previous-drafts/
+
+# LeadOps working sources: kept in the LeadOps repo, not served by the portfolio
+assets/Leadops2.0/screenshots/originals/
+assets/Leadops2.0/diagrams/*.mmd

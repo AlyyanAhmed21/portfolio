@@ -1,0 +1,45 @@
+%% D04 — LeadOps AI 2.0 job processing and reliability (editable source for D04-job-processing-reliability.svg)
+%% Verified against: backend/app/api/v1/leads.py (create_qualification_job, update_qualification_job transitions,
+%% create_qualification_result idempotency), backend/app/models/qualification_job.py, the IF Job Succeeded / Pending /
+%% Running nodes in the qualification workflow export, workflows/n8n/LeadOps AI - NA10 Error Recovery.json,
+%% frontend/src/App.jsx (request_id per click).
+%% Any transition not listed is rejected by the API with HTTP 409 "Invalid job transition".
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Segoe UI, -apple-system, Inter, Arial, sans-serif", "fontSize": "15px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A9BCD3", "primaryTextColor": "#1C2025", "lineColor": "#6E7885"}}}%%
+stateDiagram-v2
+    direction LR
+    [*] --> queued: POST …/qualification-jobs (new lead_id + request_id)
+    queued --> running: n8n Mark Job Running (attempt_count + 1)
+    running --> running: repeat "running" callback (no extra attempt)
+    running --> succeeded: n8n Mark Job Succeeded (+ result_id)
+    running --> retryable: NA10 error workflow (+ last_error)
+    retryable --> running: allowed by API, never routed by the workflow
+    queued --> failed: allowed by API, not set by any workflow
+    running --> failed: allowed by API, not set by any workflow
+    retryable --> failed: allowed by API, not set by any workflow
+    succeeded --> [*]
+    failed --> [*]
+
+    note right of retryable
+        Same request_id sent again:
+        POST …/qualification-jobs returns the existing job,
+        the workflow responds HTTP 409 "not runnable".
+        A new request_id is required to retry.
+        (The dashboard sends a new request_id on every click.)
+    end note
+    note left of succeeded
+        Same request_id after success:
+        existing result_id returned, nothing re-runs.
+        While running: HTTP 202, no duplicate run.
+    end note
+    note right of failed
+        Duplicate results: Idempotency-Key + SHA-256 request hash.
+        Same key + same payload → 200 original result;
+        same key + different payload → 409.
+        Only retries: n8n HTTP nodes, max 3 tries.
+        No scheduler re-runs jobs.
+    end note
+
+    classDef active fill:#EEF3F9,stroke:#2E5C93,stroke-width:2px
+    classDef terminal fill:#FFFFFF,stroke:#6E7885,stroke-width:2px
+    class running active
+    class succeeded,failed terminal

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="2060" viewBox="0 0 1640 2060" role="img" aria-labelledby="t d">
+  <title id="t">LeadOps AI 2.0 lead qualification workflow</title>
+  <desc id="d">Sequence of one qualification run: the dashboard posts to the n8n webhook; n8n validates the request, creates or reuses a job through FastAPI, branches on job status, marks the job running, fetches lead and ICP, calls Gemini, validates the output, and posts the result to FastAPI, which computes total and tier and commits in one transaction; n8n then marks the job succeeded and responds to the dashboard.</desc>
+  <defs>
+    <style>
+      .f{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
+      .m{font-family:Consolas,"SF Mono",Menlo,monospace}
+      .title{font-size:30px;font-weight:700;fill:#1C2025}
+      .sub{font-size:16px;font-weight:500;fill:#4B535D}
+      .tag{font-size:11.5px;font-weight:700;letter-spacing:.09em;fill:#67707B}
+      .hd{font-size:19px;font-weight:700;fill:#1C2025}
+      .lbl{font-size:14px;font-weight:600;fill:#2E5C93;paint-order:stroke;stroke:#F7F6F3;stroke-width:7px;stroke-linejoin:round}
+      .lblg{font-size:14px;font-weight:600;fill:#4B535D;paint-order:stroke;stroke:#F7F6F3;stroke-width:7px;stroke-linejoin:round}
+      .lblm{font-size:13px;fill:#4B535D;paint-order:stroke;stroke:#F7F6F3;stroke-width:7px;stroke-linejoin:round}
+      .nh{font-size:15px;font-weight:700;fill:#1C2025}
+      .nb{font-size:14px;font-weight:500;fill:#3B424B}
+      .card{fill:#FFFFFF;stroke:#D2D8DF;stroke-width:1.5}
+      .core{fill:#EEF3F9;stroke:#A9BCD3;stroke-width:1.5}
+      .ext{fill:#FFFFFF;stroke:#8C99A9;stroke-width:1.5;stroke-dasharray:7 5}
+      .life{stroke:#B7C0CA;stroke-width:1.5;stroke-dasharray:4 6}
+      .note{fill:#FFFFFF;stroke:#A9BCD3;stroke-width:1.5}
+      .noteB{fill:#EEF3F9;stroke:#2E5C93;stroke-width:1.5}
+      .la{fill:none;stroke:#2E5C93;stroke-width:2.2}
+      .lg{fill:none;stroke:#6E7885;stroke-width:1.8}
+      .lr{fill:none;stroke:#6E7885;stroke-width:1.8;stroke-dasharray:7 5}
+      .badge{fill:#2E5C93}
+      .bt{font-size:14px;font-weight:700;fill:#FFFFFF}
+      .dot{fill:#9AA5B2}
+      .warn{fill:#F7EEDD;stroke:#DDBF8A;stroke-width:1.5}
+      .wt{font-size:14.5px;font-weight:500;fill:#5C4210}
+      .wh{font-size:15px;font-weight:700;fill:#8A5A12}
+    </style>
+    <marker id="aA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2E5C93"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6E7885"/></marker>
+  </defs>
+  <rect width="1640" height="2060" fill="#F7F6F3"/>
+  <g class="f">
+    <text x="60" y="68" class="title">Lead qualification workflow</text>
+    <text x="60" y="100" class="sub">One run, as implemented in the n8n export, leads.py and scoring.py. Solid = request · dashed = response · numbered badges = the ten lifecycle steps.</text>
+
+    <!-- lifelines -->
+    <line x1="150" y1="186" x2="150" y2="1870" class="life"/>
+    <line x1="520" y1="186" x2="520" y2="1870" class="life"/>
+    <line x1="860" y1="186" x2="860" y2="1870" class="life"/>
+    <line x1="1180" y1="186" x2="1180" y2="1870" class="life"/>
+    <line x1="1470" y1="186" x2="1470" y2="1870" class="life"/>
+
+    <!-- headers -->
+    <rect x="45" y="130" width="210" height="56" rx="12" class="card"/>
+    <text x="150" y="165" class="hd" text-anchor="middle">React dashboard</text>
+    <rect x="415" y="130" width="210" height="56" rx="12" class="core"/>
+    <text x="520" y="165" class="hd" text-anchor="middle">n8n workflow</text>
+    <rect x="755" y="130" width="210" height="56" rx="12" class="ext"/>
+    <text x="860" y="165" class="hd" text-anchor="middle">Google Gemini</text>
+    <rect x="1075" y="130" width="210" height="56" rx="12" class="core"/>
+    <text x="1180" y="165" class="hd" text-anchor="middle">FastAPI</text>
+    <rect x="1365" y="130" width="210" height="56" rx="12" class="card"/>
+    <text x="1470" y="165" class="hd" text-anchor="middle">PostgreSQL</text>
+
+    <!-- 1 request -->
+    <circle cx="48" cy="250" r="15" class="badge"/><text x="48" y="255" class="bt" text-anchor="middle">1</text>
+    <path d="M150 250 H512" class="la" marker-end="url(#aA)"/>
+    <text x="335" y="238" class="m lbl" text-anchor="middle">POST /webhook/leadops-qualify</text>
+    <text x="335" y="272" class="m lblm" text-anchor="middle">{ lead_id, request_id }</text>
+    <text x="335" y="292" class="m lblm" text-anchor="middle">request_id = dashboard-‹lead›-‹time›</text>
+
+    <!-- 2 validate -->
+    <circle cx="48" cy="370" r="15" class="badge"/><text x="48" y="375" class="bt" text-anchor="middle">2</text>
+    <rect x="400" y="322" width="400" height="108" rx="10" class="note"/>
+    <text x="418" y="347" class="nh">Validate Trigger</text>
+    <text x="418" y="370" class="nb">lead_id must be a UUID; request_id ≤ 200 chars</text>
+    <text x="418" y="392" class="nb">blank request_id → execution-‹id›</text>
+    <text x="418" y="414" class="nb">derives Idempotency-Key from both IDs</text>
+
+    <!-- 3 job -->
+    <circle cx="48" cy="480" r="15" class="badge"/><text x="48" y="485" class="bt" text-anchor="middle">3</text>
+    <path d="M520 480 H1172" class="la" marker-end="url(#aA)"/>
+    <text x="700" y="468" class="m lbl" text-anchor="middle">POST /leads/{id}/qualification-jobs</text>
+    <path d="M1180 525 H1462" class="lg" marker-end="url(#aG)"/>
+    <text x="1325" y="513" class="lblg" text-anchor="middle">INSERT queued, or return existing</text>
+    <text x="1325" y="547" class="m lblm" text-anchor="middle">unique (lead_id, request_id)</text>
+    <path d="M1180 585 H528" class="lr" marker-end="url(#aG)"/>
+    <text x="1000" y="573" class="m lblm" text-anchor="middle">202 · job { id, status }</text>
+
+    <rect x="400" y="622" width="400" height="138" rx="10" class="noteB"/>
+    <text x="418" y="647" class="nh">Branch on the job's existing status</text>
+    <text x="418" y="671" class="nb">succeeded → respond with existing result_id</text>
+    <text x="418" y="693" class="nb">running → HTTP 202, no duplicate run</text>
+    <text x="418" y="715" class="nb">retryable / failed → HTTP 409, not re-run</text>
+    <text x="418" y="739" class="nb" font-weight="700">queued → continue ↓</text>
+
+    <circle cx="48" cy="805" r="6" class="dot"/>
+    <path d="M520 805 H1172" class="la" marker-end="url(#aA)"/>
+    <text x="700" y="793" class="m lbl" text-anchor="middle">PATCH job → running</text>
+    <text x="700" y="827" class="lblm" text-anchor="middle">attempt_count + 1 · started_at</text>
+    <path d="M1180 850 H1462" class="lg" marker-end="url(#aG)"/>
+    <text x="1325" y="838" class="lblg" text-anchor="middle">UPDATE job</text>
+
+    <!-- 4 lead + ICP -->
+    <circle cx="48" cy="910" r="15" class="badge"/><text x="48" y="915" class="bt" text-anchor="middle">4</text>
+    <path d="M520 905 H1172" class="la" marker-end="url(#aA)"/>
+    <text x="700" y="893" class="m lbl" text-anchor="middle">GET /leads/{id}</text>
+    <path d="M520 950 H1172" class="la" marker-end="url(#aA)"/>
+    <text x="700" y="938" class="m lbl" text-anchor="middle">GET /leads/qualification/icp</text>
+    <path d="M1180 980 H1462" class="lg" marker-end="url(#aG)"/>
+    <text x="1325" y="968" class="lblg" text-anchor="middle">SELECT lead · icp_profile</text>
+    <path d="M1180 1020 H528" class="lr" marker-end="url(#aG)"/>
+    <text x="1000" y="1008" class="lblm" text-anchor="middle">lead record · ICP criteria (starter default if none saved)</text>
+
+    <!-- 5 Gemini -->
+    <circle cx="48" cy="1080" r="15" class="badge"/><text x="48" y="1085" class="bt" text-anchor="middle">5</text>
+    <path d="M520 1080 H852" class="la" marker-end="url(#aA)"/>
+    <text x="690" y="1068" class="lbl" text-anchor="middle">BANT prompt (bant-v1)</text>
+    <text x="690" y="1102" class="lblm" text-anchor="middle">lead + notes + ICP · evidence only</text>
+    <path d="M860 1140 H528" class="lr" marker-end="url(#aG)"/>
+    <text x="690" y="1128" class="lblg" text-anchor="middle">JSON response</text>
+    <text x="690" y="1162" class="lblm" text-anchor="middle">4 scores · summary · evidence · flags</text>
+
+    <!-- 6 validate output -->
+    <circle cx="48" cy="1240" r="15" class="badge"/><text x="48" y="1245" class="bt" text-anchor="middle">6</text>
+    <rect x="400" y="1185" width="400" height="128" rx="10" class="note"/>
+    <text x="418" y="1210" class="nh">Validate Gemini Output</text>
+    <text x="418" y="1233" class="nb">find the JSON object (fences / wrapped text)</text>
+    <text x="418" y="1255" class="nb">each score an integer 0–25 · confidence 0–1</text>
+    <text x="418" y="1277" class="nb">string arrays · at most 3 talking points</text>
+    <text x="418" y="1299" class="nb">any failure → execution error, nothing written</text>
+
+    <!-- 8 persist request -->
+    <path d="M520 1360 H1172" class="la" marker-end="url(#aA)"/>
+    <text x="760" y="1348" class="m lbl" text-anchor="middle">POST /leads/{id}/qualification-results</text>
+    <text x="760" y="1382" class="m lblm" text-anchor="middle">header Idempotency-Key</text>
+
+    <!-- 7 backend decides -->
+    <circle cx="48" cy="1460" r="15" class="badge"/><text x="48" y="1465" class="bt" text-anchor="middle">7</text>
+    <rect x="985" y="1400" width="420" height="132" rx="10" class="noteB"/>
+    <text x="1003" y="1425" class="nh">Backend decides (scoring.py)</text>
+    <text x="1003" y="1448" class="nb">Pydantic re-validates ranges and types</text>
+    <text x="1003" y="1470" class="m nb">total = B + A + N + T</text>
+    <text x="1003" y="1492" class="nb">tier: hot ≥ 75 · warm ≥ 50 · cold &lt; 50</text>
+    <text x="1003" y="1514" class="nb">idempotency: key + SHA-256 request hash</text>
+
+    <circle cx="48" cy="1570" r="15" class="badge"/><text x="48" y="1575" class="bt" text-anchor="middle">8</text>
+    <path d="M1180 1570 H1462" class="lg" marker-end="url(#aG)"/>
+    <text x="1325" y="1558" class="lblg" text-anchor="middle">COMMIT, one transaction</text>
+    <text x="1325" y="1592" class="lblm" text-anchor="middle">result · lead score/tier/status · activity</text>
+    <path d="M1180 1625 H528" class="lr" marker-end="url(#aG)"/>
+    <text x="850" y="1613" class="lblm" text-anchor="middle">201 result (200 + original result if an identical replay)</text>
+
+    <!-- 9 job update -->
+    <circle cx="48" cy="1690" r="15" class="badge"/><text x="48" y="1695" class="bt" text-anchor="middle">9</text>
+    <path d="M520 1690 H1172" class="la" marker-end="url(#aA)"/>
+    <text x="760" y="1678" class="m lbl" text-anchor="middle">PATCH job → succeeded { result_id }</text>
+    <path d="M1180 1730 H1462" class="lg" marker-end="url(#aG)"/>
+    <text x="1325" y="1718" class="lblg" text-anchor="middle">UPDATE job</text>
+
+    <!-- 10 response -->
+    <circle cx="48" cy="1790" r="15" class="badge"/><text x="48" y="1795" class="bt" text-anchor="middle">10</text>
+    <path d="M520 1790 H158" class="lr" marker-end="url(#aG)"/>
+    <text x="335" y="1778" class="m lblm" text-anchor="middle">200 { success, lead_id, result_id,</text>
+    <text x="335" y="1812" class="m lblm" text-anchor="middle">job_id, status }</text>
+    <path d="M150 1850 H1172" class="lg" stroke-dasharray="2 5" marker-end="url(#aG)"/>
+    <text x="760" y="1838" class="lblg" text-anchor="middle">Dashboard refreshes: GET leads · analytics · jobs</text>
+
+    <!-- failure band -->
+    <rect x="60" y="1905" width="1520" height="112" rx="12" class="warn"/>
+    <text x="84" y="1936" class="wh">On failure</text>
+    <text x="84" y="1962" class="wt">HTTP nodes retry transient errors (max 3 tries). If a node still fails, the webhook caller gets an error and n8n starts the NA10 error</text>
+    <text x="84" y="1984" class="wt">workflow, which PATCHes the job to retryable with last_error. That job is not re-run for the same request_id (step 3 returns 409).</text>
+    <text x="84" y="2006" class="wt">The recovery path has not been exercised by a fault-injection test.</text>
+  </g>
+</svg>

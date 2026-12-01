@@ -1,0 +1,43 @@
+%% D05 — LeadOps AI 2.0 HubSpot contact synchronization (editable source for D05-hubspot-sync.svg)
+%% Verified against: backend/app/api/v1/integrations.py (sync_lead_to_hubspot), backend/app/services/hubspot.py
+%% (HubSpotClient.upsert_contact, lead_to_hubspot_properties), backend/app/models/hubspot_sync.py,
+%% backend/tests/test_hubspot_service.py (10 tests, mocked HTTP), frontend/src/App.jsx (syncHubSpot)
+%% Status: tested with mocked responses only. No live HubSpot write has been performed.
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Segoe UI, -apple-system, Inter, Arial, sans-serif", "fontSize": "15px", "primaryTextColor": "#1C2025", "lineColor": "#6E7885"}}}%%
+flowchart TD
+    T["<b>User clicks Sync</b><br/>Leads row or lead profile<br/><i>not triggered by qualification or lead updates</i>"]
+    E["POST /api/v1/integrations/hubspot/leads/{id}/sync"]
+    L["Lock lead row (404 if missing)<br/>Get or create hubspot_syncs row (pending)<br/>unique-key race → roll back, reload"]
+    K{"Access token<br/>configured?"}
+    NP["status = pending<br/>last_error saved · HTTP 503"]
+    M["Map lead fields → contact properties<br/>email · firstname · lastname · company<br/>jobtitle · phone · website (empty omitted)"]
+    Q{"Contact ID<br/>already mapped?"}
+    P1["PATCH /contacts/{mapped_id}"]
+    S{"Exact email match<br/>in HubSpot?<br/>(search: email EQ)"}
+    P2["PATCH matched contact"]
+    C["POST create contact"]
+    OK["status = synced · contact ID stored<br/>last_synced_at set · HTTP 200"]
+    F["Any HubSpot call fails<br/>HTTP ≥ 400 · network · invalid JSON · missing ID<br/>status = failed · HTTP status only · 502"]
+
+    T --> E --> L --> K
+    K -- no --> NP
+    K -- yes --> M --> Q
+    Q -- yes --> P1 --> OK
+    Q -- no --> S
+    S -- yes --> P2 --> OK
+    S -- "no / no email" --> C --> OK
+    S -. error .-> F
+    C -. error .-> F
+
+    classDef card fill:#FFFFFF,stroke:#D2D8DF,stroke-width:1.5px,color:#1C2025
+    classDef core fill:#EEF3F9,stroke:#A9BCD3,stroke-width:1.5px,color:#1C2025
+    classDef ext fill:#FFFFFF,stroke:#8C99A9,stroke-width:1.5px,stroke-dasharray:6 4,color:#1C2025
+    classDef ok fill:#EEF3F9,stroke:#2E5C93,stroke-width:2px,color:#1C2025
+    classDef bad fill:#F7EEDD,stroke:#DDBF8A,stroke-width:1.5px,color:#5C4210
+    classDef dec fill:#FFFFFF,stroke:#2E5C93,stroke-width:1.8px,color:#1C2025
+    class T,L,M card
+    class E core
+    class P1,P2,C ext
+    class OK ok
+    class NP,F bad
+    class K,Q,S dec

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="t d">
+  <title id="t">LeadOps AI 2.0 system architecture</title>
+  <desc id="d">The React dashboard calls the FastAPI backend and the n8n qualification webhook. n8n calls Google Gemini and calls back into FastAPI over REST. FastAPI is the only component that talks to PostgreSQL and to HubSpot; HubSpot sync is triggered manually and verified only with mocked tests.</desc>
+  <defs>
+    <style>
+      .f{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
+      .m{font-family:Consolas,"SF Mono",Menlo,monospace}
+      .title{font-size:30px;font-weight:700;fill:#1C2025}
+      .sub{font-size:16px;font-weight:500;fill:#4B535D}
+      .tag{font-size:11.5px;font-weight:700;letter-spacing:.09em;fill:#67707B}
+      .tagA{fill:#2E5C93}
+      .h{font-size:21px;font-weight:700;fill:#1C2025}
+      .b{font-size:14.5px;font-weight:500;fill:#3B424B}
+      .bm{font-size:13.5px;fill:#3B424B}
+      .lbl{font-size:14px;font-weight:600;fill:#2E5C93;paint-order:stroke;stroke:#F7F6F3;stroke-width:7px;stroke-linejoin:round}
+      .lblg{font-size:14px;font-weight:600;fill:#4B535D;paint-order:stroke;stroke:#F7F6F3;stroke-width:7px;stroke-linejoin:round}
+      .lblm{font-size:13px;fill:#4B535D;paint-order:stroke;stroke:#F7F6F3;stroke-width:7px;stroke-linejoin:round}
+      .card{fill:#FFFFFF;stroke:#D2D8DF;stroke-width:1.5}
+      .core{fill:#EEF3F9;stroke:#A9BCD3;stroke-width:1.5}
+      .ext{fill:#FFFFFF;stroke:#8C99A9;stroke-width:1.5;stroke-dasharray:7 5}
+      .la{fill:none;stroke:#2E5C93;stroke-width:2.4}
+      .lg{fill:none;stroke:#6E7885;stroke-width:2}
+      .ld{fill:none;stroke:#6E7885;stroke-width:2;stroke-dasharray:8 6}
+      .chip{fill:#F7EEDD;stroke:#DDBF8A;stroke-width:1}
+      .chipt{font-size:12.5px;font-weight:700;fill:#8A5A12}
+      .leg{font-size:14px;font-weight:500;fill:#3B424B}
+    </style>
+    <marker id="aA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2E5C93"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6E7885"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#F7F6F3"/>
+
+  <g class="f">
+    <text x="60" y="68" class="title">System architecture</text>
+    <text x="60" y="100" class="sub">LeadOps AI 2.0 · implemented communication paths, verified against source. Arrows point from caller to callee; responses return along the same path.</text>
+
+    <!-- Client -->
+    <rect x="60" y="170" width="320" height="180" rx="14" class="card"/>
+    <text x="84" y="202" class="tag">CLIENT · BROWSER</text>
+    <text x="84" y="234" class="h">React + Vite dashboard</text>
+    <text x="84" y="264" class="b">Dashboard · Leads · Operations ·</text>
+    <text x="84" y="286" class="b">Analytics · ICP settings</text>
+    <text x="84" y="318" class="m bm">proxy /api → FastAPI :8000</text>
+    <text x="84" y="338" class="m bm">proxy /n8n → n8n :5678</text>
+
+    <!-- n8n -->
+    <rect x="640" y="170" width="340" height="180" rx="14" class="core"/>
+    <text x="664" y="202" class="tag tagA">ORCHESTRATION</text>
+    <text x="664" y="234" class="h">n8n</text>
+    <text x="664" y="264" class="b">Qualification workflow · 21 nodes</text>
+    <text x="664" y="288" class="b">Error workflow (NA10) · 3 nodes</text>
+    <text x="664" y="312" class="b">HTTP nodes retry, max 3 tries</text>
+    <text x="664" y="336" class="b">No database access</text>
+
+    <!-- Gemini -->
+    <rect x="1230" y="170" width="310" height="180" rx="14" class="ext"/>
+    <text x="1254" y="202" class="tag">EXTERNAL SERVICE</text>
+    <text x="1254" y="234" class="h">Google Gemini</text>
+    <text x="1254" y="264" class="m bm">gemini-3.6-flash</text>
+    <text x="1254" y="290" class="b">Called only by n8n</text>
+    <text x="1254" y="314" class="b">Credential stored in n8n</text>
+
+    <!-- FastAPI -->
+    <rect x="640" y="520" width="340" height="220" rx="14" class="core"/>
+    <text x="664" y="552" class="tag tagA">BACKEND · SOURCE OF TRUTH</text>
+    <text x="664" y="584" class="h">FastAPI</text>
+    <text x="664" y="614" class="b">/api/v1 · 20 operations on 14 paths</text>
+    <text x="664" y="638" class="b">Pydantic validation</text>
+    <text x="664" y="662" class="m bm">scoring.py  → total + tier</text>
+    <text x="664" y="686" class="m bm">hubspot.py  → contact upsert</text>
+    <text x="664" y="714" class="b">Job state machine · idempotency</text>
+
+    <!-- PostgreSQL -->
+    <rect x="1230" y="520" width="310" height="180" rx="14" class="card"/>
+    <text x="1254" y="552" class="tag">DATA</text>
+    <text x="1254" y="584" class="h">PostgreSQL</text>
+    <text x="1254" y="614" class="b">6 tables · Alembic, 7 revisions</text>
+    <text x="1254" y="642" class="m bm">leads · lead_activities</text>
+    <text x="1254" y="662" class="m bm">qualification_jobs / _results</text>
+    <text x="1254" y="682" class="m bm">hubspot_syncs · icp_profiles</text>
+
+    <!-- HubSpot -->
+    <rect x="1230" y="790" width="310" height="160" rx="14" class="ext"/>
+    <text x="1254" y="822" class="tag">EXTERNAL SERVICE</text>
+    <text x="1254" y="854" class="h">HubSpot CRM</text>
+    <text x="1254" y="882" class="b">CRM v3 contacts API</text>
+    <rect x="1254" y="900" width="176" height="28" rx="8" class="chip"/>
+    <text x="1268" y="919" class="chipt">Mocked tests only</text>
+
+    <!-- 1 UI -> n8n -->
+    <path d="M380 260 H632" class="la" marker-end="url(#aA)"/>
+    <text x="400" y="246" class="lbl">① Qualify</text>
+    <text x="400" y="284" class="m lblm">POST /webhook/leadops-qualify</text>
+    <text x="400" y="304" class="m lblm">{ lead_id, request_id }</text>
+
+    <!-- 2 n8n -> FastAPI -->
+    <path d="M810 350 V512" class="la" marker-end="url(#aA)"/>
+    <text x="826" y="418" class="lbl">② REST calls</text>
+    <text x="826" y="440" class="lblm">jobs · lead · ICP · results</text>
+
+    <!-- 3 n8n -> Gemini -->
+    <path d="M980 260 H1222" class="la" marker-end="url(#aA)"/>
+    <text x="1000" y="246" class="lbl">③ BANT prompt</text>
+    <text x="1000" y="284" class="lblm">lead + notes + ICP context</text>
+    <text x="1000" y="304" class="lblm">← JSON scores + evidence</text>
+
+    <!-- UI -> FastAPI -->
+    <path d="M220 350 V630 H632" class="lg" marker-end="url(#aG)"/>
+    <text x="250" y="616" class="lblg">REST /api/v1 (via Vite proxy)</text>
+    <text x="250" y="654" class="lblm">leads · analytics · jobs · ICP · sync trigger</text>
+
+    <!-- FastAPI -> PostgreSQL -->
+    <path d="M980 610 H1222" class="lg" marker-end="url(#aG)"/>
+    <text x="1000" y="596" class="lblg">SQLAlchemy</text>
+    <text x="1000" y="634" class="lblm">the only DB client</text>
+
+    <!-- FastAPI -> HubSpot -->
+    <path d="M810 740 V870 H1222" class="ld" marker-end="url(#aG)"/>
+    <text x="840" y="856" class="lblg">On demand: user clicks Sync</text>
+    <text x="840" y="894" class="lblm">HTTPS · backend-only private-app token</text>
+
+    <!-- Legend -->
+    <rect x="60" y="720" width="500" height="230" rx="14" fill="#FFFFFF" stroke="#D2D8DF" stroke-width="1.5"/>
+    <text x="84" y="752" class="tag">LEGEND</text>
+    <path d="M84 782 H140" class="la" marker-end="url(#aA)"/><text x="156" y="787" class="leg">Qualification path (①→②→③)</text>
+    <path d="M84 814 H140" class="lg" marker-end="url(#aG)"/><text x="156" y="819" class="leg">Data calls</text>
+    <path d="M84 846 H140" class="ld" marker-end="url(#aG)"/><text x="156" y="851" class="leg">Manual action, mock-verified only</text>
+    <rect x="84" y="866" width="56" height="26" rx="6" class="ext"/><text x="156" y="884" class="leg">External service</text>
+    <text x="84" y="914" class="b">Not connected: the browser never calls Gemini, HubSpot</text>
+    <text x="84" y="935" class="b">or PostgreSQL; n8n never touches the database.</text>
+  </g>
+</svg>

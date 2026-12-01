@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1240" viewBox="0 0 1600 1240" role="img" aria-labelledby="t d">
+  <title id="t">LeadOps AI 2.0 HubSpot contact synchronization</title>
+  <desc id="d">A user clicks Sync, which calls the backend sync endpoint. The backend locks the lead, gets or creates its sync record, checks the token, maps lead fields, then updates the mapped contact, or updates an exact-email match, or creates a contact, and stores status and errors. Verified only with mocked HTTP tests; no live HubSpot write has been performed.</desc>
+  <defs>
+    <style>
+      .f{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
+      .m{font-family:Consolas,"SF Mono",Menlo,monospace}
+      .title{font-size:30px;font-weight:700;fill:#1C2025}
+      .sub{font-size:16px;font-weight:500;fill:#4B535D}
+      .tag{font-size:11.5px;font-weight:700;letter-spacing:.09em;fill:#67707B}
+      .h{font-size:20px;font-weight:700;fill:#1C2025}
+      .nh{font-size:16px;font-weight:700;fill:#1C2025}
+      .b{font-size:14.5px;font-weight:500;fill:#3B424B}
+      .bb{font-size:14.5px;font-weight:700;fill:#1C2025}
+      .code{font-size:13.5px;fill:#1C2025}
+      .codev{font-size:13.5px;fill:#5A6270}
+      .card{fill:#FFFFFF;stroke:#D2D8DF;stroke-width:1.5}
+      .core{fill:#EEF3F9;stroke:#A9BCD3;stroke-width:1.5}
+      .ext{fill:#FFFFFF;stroke:#8C99A9;stroke-width:1.5;stroke-dasharray:7 5}
+      .dia{fill:#FFFFFF;stroke:#2E5C93;stroke-width:1.8}
+      .ok{fill:#EEF3F9;stroke:#2E5C93;stroke-width:1.8}
+      .bad{fill:#F7EEDD;stroke:#DDBF8A;stroke-width:1.5}
+      .la{fill:none;stroke:#2E5C93;stroke-width:2.2}
+      .lg{fill:none;stroke:#6E7885;stroke-width:1.8}
+      .ld{fill:none;stroke:#B08A4A;stroke-width:1.8;stroke-dasharray:7 5}
+      .yn{font-size:13.5px;font-weight:700;fill:#2E5C93;paint-order:stroke;stroke:#F7F6F3;stroke-width:6px}
+      .wt{font-size:14px;font-weight:500;fill:#5C4210}
+      .wh{font-size:15px;font-weight:700;fill:#8A5A12}
+      .row{fill:#F7F8FA}
+    </style>
+    <marker id="aA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2E5C93"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6E7885"/></marker>
+    <marker id="aW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B08A4A"/></marker>
+  </defs>
+  <rect width="1600" height="1240" fill="#F7F6F3"/>
+  <g class="f">
+    <text x="60" y="68" class="title">HubSpot contact synchronization</text>
+    <text x="60" y="100" class="sub">As implemented in integrations.py and services/hubspot.py. Runs only when a user asks for it; tested with mocked HTTP responses only.</text>
+
+    <!-- trigger -->
+    <rect x="310" y="140" width="380" height="76" rx="12" class="card"/>
+    <text x="332" y="168" class="tag">TRIGGER · MANUAL</text>
+    <text x="332" y="197" class="nh">User clicks Sync (Leads row or profile)</text>
+    <text x="40" y="168" class="b">Not triggered by</text>
+    <text x="40" y="190" class="b">qualification or lead</text>
+    <text x="40" y="212" class="b">updates.</text>
+
+    <path d="M500 216 V252" class="lg" marker-end="url(#aG)"/>
+    <rect x="310" y="258" width="380" height="56" rx="12" class="core"/>
+    <text x="500" y="292" class="m code" text-anchor="middle">POST /integrations/hubspot/leads/{id}/sync</text>
+
+    <path d="M500 314 V350" class="lg" marker-end="url(#aG)"/>
+    <rect x="310" y="356" width="380" height="84" rx="12" class="card"/>
+    <text x="332" y="384" class="b">Lock lead row (404 if not found)</text>
+    <text x="332" y="406" class="b">Get or create hubspot_syncs row (pending)</text>
+    <text x="332" y="428" class="b">Unique-key race → roll back, reload row</text>
+
+    <!-- D1 token -->
+    <path d="M500 440 V472" class="lg" marker-end="url(#aG)"/>
+    <polygon points="500,478 680,523 500,568 320,523" class="dia"/>
+    <text x="500" y="529" class="bb" text-anchor="middle">Access token configured?</text>
+    <path d="M320 523 H262" class="lg" marker-end="url(#aG)"/>
+    <text x="292" y="512" class="yn" text-anchor="middle">no</text>
+    <rect x="40" y="478" width="216" height="90" rx="12" class="bad"/>
+    <text x="58" y="506" class="wh">status = pending</text>
+    <text x="58" y="530" class="wt">last_error saved</text>
+    <text x="58" y="552" class="wt">HTTP 503</text>
+
+    <path d="M500 568 V600" class="lg" marker-end="url(#aG)"/>
+    <text x="514" y="590" class="yn">yes</text>
+    <rect x="310" y="606" width="380" height="56" rx="12" class="card"/>
+    <text x="500" y="640" class="b" text-anchor="middle">Map lead fields → contact properties</text>
+
+    <!-- D2 mapped id -->
+    <path d="M500 662 V694" class="lg" marker-end="url(#aG)"/>
+    <polygon points="500,700 680,745 500,790 320,745" class="dia"/>
+    <text x="500" y="751" class="bb" text-anchor="middle">Contact ID already mapped?</text>
+    <path d="M680 745 H752" class="la" marker-end="url(#aA)"/>
+    <text x="716" y="734" class="yn" text-anchor="middle">yes</text>
+    <rect x="760" y="715" width="230" height="60" rx="12" class="ext"/>
+    <text x="875" y="741" class="bb" text-anchor="middle">PATCH contact</text>
+    <text x="875" y="762" class="m codev" text-anchor="middle">/contacts/{mapped_id}</text>
+
+    <!-- D3 email match -->
+    <path d="M500 790 V822" class="lg" marker-end="url(#aG)"/>
+    <text x="514" y="812" class="yn">no</text>
+    <polygon points="500,828 680,873 500,918 320,873" class="dia"/>
+    <text x="500" y="868" class="bb" text-anchor="middle">Exact email match</text>
+    <text x="500" y="890" class="bb" text-anchor="middle">in HubSpot?</text>
+    <path d="M680 873 H752" class="la" marker-end="url(#aA)"/>
+    <text x="716" y="862" class="yn" text-anchor="middle">yes</text>
+    <rect x="760" y="843" width="230" height="60" rx="12" class="ext"/>
+    <text x="875" y="869" class="bb" text-anchor="middle">PATCH matched contact</text>
+    <text x="875" y="890" class="m codev" text-anchor="middle">search: email EQ</text>
+
+    <path d="M500 918 V950" class="lg" marker-end="url(#aG)"/>
+    <text x="514" y="940" class="yn">no / no email</text>
+    <rect x="310" y="956" width="380" height="56" rx="12" class="ext"/>
+    <text x="500" y="990" class="bb" text-anchor="middle">POST create contact</text>
+
+    <!-- converge to success -->
+    <path d="M990 745 H1020 V1092 H698" class="la" marker-end="url(#aA)"/>
+    <path d="M875 903 V1092" class="la"/>
+    <circle cx="875" cy="1092" r="4" fill="#2E5C93"/>
+    <path d="M500 1012 V1056" class="la" marker-end="url(#aA)"/>
+    <rect x="310" y="1062" width="380" height="74" rx="12" class="ok"/>
+    <text x="332" y="1090" class="bb">status = synced · contact ID stored</text>
+    <text x="332" y="1114" class="b">last_synced_at set · last_error cleared · 200</text>
+
+    <!-- error path -->
+    <rect x="40" y="806" width="216" height="150" rx="12" class="bad"/>
+    <text x="58" y="834" class="wh">Any HubSpot call fails</text>
+    <text x="58" y="858" class="wt">HTTP ≥ 400, network error,</text>
+    <text x="58" y="880" class="wt">invalid JSON, missing ID</text>
+    <text x="58" y="908" class="wh">status = failed</text>
+    <text x="58" y="932" class="wt">HTTP status only · 502</text>
+    <path d="M320 873 H264" class="ld" marker-end="url(#aW)"/>
+    <path d="M310 984 H160 V964" class="ld" marker-end="url(#aW)"/>
+
+    <!-- right panels -->
+    <rect x="1080" y="140" width="460" height="400" rx="14" class="card"/>
+    <text x="1104" y="172" class="tag">FIELD MAPPING · lead_to_hubspot_properties</text>
+    <rect x="1104" y="188" width="412" height="32" class="row"/>
+    <text x="1118" y="210" class="bb">LeadOps lead</text><text x="1320" y="210" class="bb">HubSpot property</text>
+    <g class="m">
+      <text x="1118" y="248" class="code">email</text><text x="1320" y="248" class="code">email</text>
+      <text x="1118" y="278" class="code">first_name</text><text x="1320" y="278" class="code">firstname</text>
+      <text x="1118" y="308" class="code">last_name</text><text x="1320" y="308" class="code">lastname</text>
+      <text x="1118" y="338" class="code">company</text><text x="1320" y="338" class="code">company</text>
+      <text x="1118" y="368" class="code">job_title</text><text x="1320" y="368" class="code">jobtitle</text>
+      <text x="1118" y="398" class="code">phone</text><text x="1320" y="398" class="code">phone</text>
+      <text x="1118" y="428" class="code">website</text><text x="1320" y="428" class="code">website</text>
+    </g>
+    <text x="1104" y="470" class="b">Empty values are omitted.</text>
+    <text x="1104" y="494" class="b">Scores, tier and qualification results</text>
+    <text x="1104" y="516" class="b">are not sent to HubSpot.</text>
+
+    <rect x="1080" y="570" width="460" height="230" rx="14" class="card"/>
+    <text x="1104" y="602" class="tag">PERSISTED PER LEAD · hubspot_syncs</text>
+    <text x="1104" y="634" class="b">One row per lead (unique lead_id)</text>
+    <text x="1104" y="658" class="b">Unique hubspot_contact_id</text>
+    <text x="1104" y="682" class="b">status: pending · synced · failed</text>
+    <text x="1104" y="706" class="b">last_error: HTTP status only, never</text>
+    <text x="1104" y="728" class="b">the response body (may hold contact data)</text>
+    <text x="1104" y="752" class="b">last_synced_at · shown in profile</text>
+    <text x="1104" y="776" class="b">and the Operations view</text>
+
+    <rect x="1080" y="830" width="460" height="306" rx="14" class="bad"/>
+    <text x="1104" y="862" class="tag" fill="#8A5A12">VERIFICATION STATUS</text>
+    <text x="1104" y="894" class="wh">10 automated tests pass, mocked HTTP</text>
+    <text x="1104" y="920" class="wt">mapping · mapped-contact update ·</text>
+    <text x="1104" y="942" class="wt">exact-email match without create ·</text>
+    <text x="1104" y="964" class="wt">missing token · invalid JSON · missing ID ·</text>
+    <text x="1104" y="986" class="wt">safe failure record · repeated sync ·</text>
+    <text x="1104" y="1008" class="wt">concurrent first sync</text>
+    <text x="1104" y="1044" class="wh">No live HubSpot write has been performed.</text>
+    <text x="1104" y="1068" class="wt">No webhooks or reconciliation jobs. Sync is</text>
+    <text x="1104" y="1090" class="wt">synchronous; HTTP 429 is recorded as failed,</text>
+    <text x="1104" y="1112" class="wt">not retried automatically.</text>
+
+    <text x="60" y="1196" class="b">Dashed border = call to the external HubSpot CRM v3 API (backend-only private-app token, 20 s timeout).</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+%% D02 — LeadOps AI 2.0 lead qualification workflow (editable source for D02-qualification-workflow.svg)
+%% Verified against: workflows/n8n/LeadOps AI - Lead Qualification (Gemini + FastAPI) - Phase 2 Hardened.json,
+%% workflows/n8n/LeadOps AI - NA10 Error Recovery.json, backend/app/api/v1/leads.py, backend/app/services/scoring.py,
+%% frontend/src/App.jsx (qualifyLead)
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Segoe UI, -apple-system, Inter, Arial, sans-serif", "fontSize": "14px", "primaryColor": "#EEF3F9", "primaryBorderColor": "#A9BCD3", "primaryTextColor": "#1C2025", "lineColor": "#2E5C93", "noteBkgColor": "#FFFFFF", "noteBorderColor": "#A9BCD3", "actorBkg": "#FFFFFF", "actorBorder": "#A9BCD3"}}}%%
+sequenceDiagram
+    autonumber
+    participant UI as React dashboard
+    participant W as n8n workflow
+    participant G as Google Gemini (external)
+    participant A as FastAPI
+    participant D as PostgreSQL
+
+    UI->>W: POST /webhook/leadops-qualify { lead_id, request_id = dashboard-‹lead›-‹time› }
+    Note over W: Validate Trigger: lead_id is a UUID, request_id ≤ 200 chars<br/>(blank → execution-‹id›), derive Idempotency-Key
+    W->>A: POST /leads/{id}/qualification-jobs
+    A->>D: INSERT queued job, or return existing (unique lead_id + request_id)
+    A-->>W: 202 job { id, status }
+    Note over W: Branch on job status — succeeded → respond existing result_id ·<br/>running → 202 · retryable/failed → 409 (not re-run) · queued → continue
+    W->>A: PATCH job → running (attempt_count + 1)
+    A->>D: UPDATE job
+    W->>A: GET /leads/{id} and GET /leads/qualification/icp
+    A->>D: SELECT lead · icp_profile
+    A-->>W: lead record · ICP criteria
+    W->>G: BANT prompt bant-v1 (lead + notes + ICP, evidence only)
+    G-->>W: JSON: 4 scores, summary, evidence, red_flags, talking_points, confidence
+    Note over W: Validate Gemini Output: find JSON, scores int 0–25,<br/>confidence 0–1, ≤ 3 talking points; failure → execution error
+    W->>A: POST /leads/{id}/qualification-results + Idempotency-Key
+    Note over A: Pydantic validation · calculate_score(): total = B+A+N+T,<br/>tier hot ≥ 75 · warm ≥ 50 · cold < 50 · key + SHA-256 hash check
+    A->>D: COMMIT one transaction: result + lead score/tier/status + activity
+    A-->>W: 201 result (200 + original if identical replay)
+    W->>A: PATCH job → succeeded { result_id }
+    A->>D: UPDATE job
+    W-->>UI: 200 { success, lead_id, result_id, job_id, status }
+    UI->>A: Refresh: GET leads · analytics · jobs
+    Note over W,A: On failure after HTTP-node retries (max 3): caller gets an error; NA10 error workflow<br/>PATCHes job → retryable + last_error. Not re-run for the same request_id. Recovery not fault-tested.

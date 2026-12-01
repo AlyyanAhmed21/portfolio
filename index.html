@@ -1,452 +1,475 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alyyan Ahmed | AI Architect</title>
-
-    <!-- Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Animation Libraries (Reference Stack) -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alyyan Ahmed | AI Engineer: Agentic Systems, LLMs, Computer Vision &amp; MLOps</title>
+  <meta name="description" content="Alyyan Ahmed is an AI/ML engineer in Islamabad building multi-agent LLM systems, retrieval pipelines, workflow automation, computer vision and MLOps, with project portfolios and source code.">
+  <meta name="theme-color" content="#F6F3EE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2316191D%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-family=%22Segoe UI,Arial%22 font-size=%2226%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EAA%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Alyyan Ahmed | AI Engineer">
+  <meta property="og:description" content="Multi-agent LLM systems, RAG, workflow automation, computer vision and MLOps: project portfolios and source code.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/Leadops2.0/diagrams/D03-bant-scoring-model.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 
-<body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container nav-container">
-            <!-- Removed Name, kept minimal Branding -->
-            <div class="logo"><span>PORTFOLIO</span></div>
-            <ul class="nav-links">
-                <li><a href="#about">ABOUT</a></li>
-                <li><a href="#experience">EXPERIENCE</a></li>
-                <li><a href="#skills">SKILLS</a></li>
-                <li><a href="#projects">PROJECTS</a></li>
-                <li><a href="#contact">CONTACT</a></li>
-                            </ul>
-        </div>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Floating glass navigation -->
+  <header class="glass-nav" aria-label="Site">
+    <a class="nav-brand" href="#top" aria-label="Alyyan Ahmed, back to top">
+      <span class="brand-mark" aria-hidden="true">AA</span><span class="brand-name">Alyyan Ahmed</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#about" data-nav-link>About</a></li>
+        <li><a href="#experience" data-nav-link>Experience</a></li>
+        <li><a href="#skills" data-nav-link>Skills</a></li>
+        <li><a href="#projects" data-nav-link>Projects</a></li>
+        <li><a href="#contact" data-nav-link>Contact</a></li>
+      </ul>
     </nav>
-
-    <!-- 1. HERO -->
-    <section id="hero" class="hero">
-        <div class="container hero-grid">
-            <!-- Left: Text -->
-            <div class="hero-left" data-aos="fade-right" data-aos-duration="1000">
-                <div class="status-badge" data-aos="zoom-in" data-aos-delay="200">
-                    AVAILABLE FOR COLLABORATION
-                </div>
-                <h1>Alyyan<br>Ahmed</h1>
-                <div class="role-text">AI & MLOps Engineer · Computer Vision</div>
-                <p>I design reliable, production-grade ML systems—spanning data pipelines, model training, deployment, and long-term monitoring—with a focus on real-world impact.</p>
-                <div class="hero-btns" data-aos="fade-up" data-aos-delay="400">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
-                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
-                </div>
-            </div>
-
-            <!-- Right: Focus Areas Card -->
-            <div class="hero-right" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-                <div class="hero-card">
-                    <span class="card-label">FOCUS AREAS</span>
-                    <div class="focus-tags">
-                        <span class="focus-tag">MLOps</span>
-                        <span class="focus-tag">Computer Vision</span>
-                        <span class="focus-tag">LLMs & RAG</span>
-                        <span class="focus-tag">Production AI</span>
-                    </div>
-
-                    <div class="stats-list">
-                        <div class="stat-row">
-                            <span class="stat-value" id="stat-public-repos">--</span>
-                            <span>Public Repos</span>
-                        </div>
-                        <div class="stat-row">
-                            <span class="stat-value" id="stat-commits-year">--</span>
-                            <span>Commits (Last Year)</span>
-                        </div>
-                        <div class="stat-row">
-                            <span class="stat-value" id="stat-contribs-year">--</span>
-                            <span>Contributions (Last Year)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 2. ABOUT ME -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-right">About Me</h2>
-            <div class="about-card" data-aos="zoom-in" data-aos-duration="1000">
-                <p class="bio-text">
-                    AI/ML Engineer focused on building reliable, production-grade machine learning systems for
-                    real-world
-                    deployment. Strong foundation in machine learning, deep learning, and physics-informed AI, with
-                    hands-on
-                    experience taking models from research through production, deployment, and long-term maintenance.
-                    Experienced in designing scalable ML architectures, applying robust MLOps practices, and developing
-                    maintainable AI systems using industry-standard tools. Driven to solve complex, high-impact problems
-                    through disciplined engineering and practical AI system design.</p>
-                <div class="about-edu">
-                    <div class="edu-title">Education</div>
-                    <div class="edu-degree">BS Artificial Intelligence</div>
-                    <div class="edu-meta">Air University, Islamabad | Sept 2021 – June 2025</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. WORK EXPERIENCE (Full Content Restored) -->
-    <section id="experience">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-right">Work Experience</h2>
-
-            <div class="timeline">
-
-                <!-- Job 1 -->
-                <div class="experience-item" data-aos="fade-up" data-aos-delay="100">
-                    <div class="exp-card">
-                        <div class="exp-header">
-                            <div>
-                                <div class="exp-company">iOPTIME Pvt Ltd <span class="loc"
-                                        style="font-size: 0.8em; color: var(--text-dim); font-weight: normal;">|
-                                        Islamabad</span></div>
-                                <div class="exp-role">AI Engineer</div>
-                            </div>
-                            <div class="exp-date">NOV 2025 - MAY 2026</div>
-                        </div>
-                        <ul>
-                            <li>Built EV battery analytics models using XGBoost, LSTM, Bi-LSTM, and PINNs, achieving <strong>91% prediction accuracy</strong> on synthetic data derived from 64 original datasets.</li>
-                            <li>Developed FastAPI inference services with validation and diagnostic monitoring for a Ford-affiliated UK research team.</li>
-                            <li>Architected a six-agent automated auditing system using LangChain and LangGraph.</li>
-                            <li>Implemented hybrid RAG with page-level indexing and migrated inference to vLLM, reducing latency from 8–10s to 3–5s.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Job 2 -->
-                <div class="experience-item" data-aos="fade-up" data-aos-delay="200">
-                    <div class="exp-card">
-                        <div class="exp-header">
-                            <div>
-                                <div class="exp-company">CSERA (Private) Limited</div>
-                                <div class="exp-role">AI & Machine Learning Intern</div>
-                            </div>
-                            <div class="exp-date">JULY 2025 - SEPT 2025</div>
-                        </div>
-                        <ul>
-                            <li>Improved object detection accuracy by approximately 12% through YOLOv8 experimentation, data augmentation, and OpenCV preprocessing.</li>
-                            <li>Built real-time computer vision inference systems and integrated PyTorch, MLflow, and FastAPI for experiment tracking and model serving.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Job 3 -->
-                <div class="experience-item" data-aos="fade-up" data-aos-delay="300">
-                    <div class="exp-card">
-                        <div class="exp-header">
-                            <div>
-                                <div class="exp-company">Digital Bytes</div>
-                                <div class="exp-role">AI & Web Development Intern</div>
-                            </div>
-                            <div class="exp-date">JUNE 2024 - SEPT 2024</div>
-                        </div>
-                        <ul>
-                            <li>Built end-to-end ML pipelines for a retail client, from data preprocessing and model training to deployment with MLOps integration.</li>
-                            <li>Developed and maintained FastAPI and Flask APIs serving live model predictions.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Job 4 -->
-                <div class="experience-item" data-aos="fade-up" data-aos-delay="400">
-                    <div class="exp-card">
-                        <div class="exp-header">
-                            <div>
-                                <div class="exp-company">Air University <span class="loc"
-                                        style="font-size: 0.8em; color: var(--text-dim); font-weight: normal;">|
-                                        Islamabad</span></div>
-                                <div class="exp-role">Machine Learning Intern</div>
-                            </div>
-                            <div class="exp-date">JULY 2023 - SEPT 2023</div>
-                        </div>
-                        <ul>
-                            <li>Implemented ML algorithms for anomaly detection in network traffic.</li>
-                            <li>Applied predictive analytics to detect cybersecurity threats in large datasets.</li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. SKILLS -->
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-right">My Skills & Tech Stack</h2>
-            <p class="skills-intro" data-aos="fade-up">Click a domain to open its skill wheel.</p>
-
-            <div class="skills-orb-grid" data-aos="zoom-in">
-                <button class="skill-orb" type="button" data-skill-group="Machine Learning & AI">
-                    <i class="fas fa-brain orb-icon" aria-hidden="true"></i>
-                    <span class="orb-title">Machine Learning & AI</span>
-                    <span class="orb-count">6</span>
-                </button>
-                <button class="skill-orb" type="button" data-skill-group="Deep Learning">
-                    <i class="fas fa-microchip orb-icon" aria-hidden="true"></i>
-                    <span class="orb-title">Deep Learning</span>
-                    <span class="orb-count">6</span>
-                </button>
-                <button class="skill-orb" type="button" data-skill-group="LLMs & NLP">
-                    <i class="fas fa-robot orb-icon" aria-hidden="true"></i>
-                    <span class="orb-title">LLMs & NLP</span>
-                    <span class="orb-count">6</span>
-                </button>
-                <button class="skill-orb" type="button" data-skill-group="Computer Vision">
-                    <i class="fas fa-eye orb-icon" aria-hidden="true"></i>
-                    <span class="orb-title">Computer Vision</span>
-                    <span class="orb-count">5</span>
-                </button>
-                <button class="skill-orb" type="button" data-skill-group="Data Science & Visualization">
-                    <i class="fas fa-chart-line orb-icon" aria-hidden="true"></i>
-                    <span class="orb-title">Data Science & Visualization</span>
-                    <span class="orb-count">6</span>
-                </button>
-                <button class="skill-orb" type="button" data-skill-group="MLOps & Deployment">
-                    <i class="fas fa-gears orb-icon" aria-hidden="true"></i>
-                    <span class="orb-title">MLOps & Deployment</span>
-                    <span class="orb-count">6</span>
-                </button>
-                <button class="skill-orb" type="button" data-skill-group="Automation">
-                    <i class="fas fa-bolt orb-icon" aria-hidden="true"></i>
-                    <span class="orb-title">Automation</span>
-                    <span class="orb-count">4</span>
-                </button>
-                <button class="skill-orb" type="button" data-skill-group="Programming Languages">
-                    <i class="fas fa-code orb-icon" aria-hidden="true"></i>
-                    <span class="orb-title">Programming Languages</span>
-                    <span class="orb-count">5</span>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <div id="skill-wheel-overlay" class="skill-wheel-overlay" aria-hidden="true">
-        <div class="skill-wheel-panel" role="dialog" aria-modal="true" aria-labelledby="skill-wheel-title">
-            <button id="skill-wheel-close" class="skill-wheel-close" type="button" aria-label="Close skill wheel">&times;</button>
-            <div class="skill-wheel-core">
-                <span id="skill-wheel-title">Skill Group</span>
-            </div>
-            <div id="skill-wheel-ring" class="skill-wheel-ring"></div>
-        </div>
+    <div class="nav-actions">
+      <div class="cv-control">
+        <a class="cv-view" href="assets/Alyyan_Ahmed_Resume.pdf" target="_blank" rel="noopener" aria-label="View CV (PDF, opens in a new tab)"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>View CV</span></a>
+        <a class="cv-dl" href="assets/Alyyan_Ahmed_Resume.pdf" download="Alyyan_Ahmed_CV.pdf" aria-label="Download CV (PDF)" title="Download CV (PDF)"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+      </div>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="nav-sheet" aria-expanded="false" aria-label="Open menu">
+        <span class="bars" aria-hidden="true"></span><span class="label">Menu</span>
+      </button>
     </div>
+  </header>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <ul>
+      <li><a href="#about" data-nav-link>About</a></li>
+      <li><a href="#experience" data-nav-link>Experience</a></li>
+      <li><a href="#skills" data-nav-link>Skills</a></li>
+      <li><a href="#projects" data-nav-link>Projects</a></li>
+      <li><a href="leadops-ai.html">LeadOps AI 2.0 portfolio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      <li><a href="#contact" data-nav-link>Contact</a></li>
+    </ul>
+    <div class="sheet-cv">
+      <a class="primary" href="assets/Alyyan_Ahmed_Resume.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> View CV</a>
+      <a href="assets/Alyyan_Ahmed_Resume.pdf" download="Alyyan_Ahmed_CV.pdf"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Download</a>
+    </div>
+  </div>
 
-    <!-- 5. PROJECTS -->
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title" data-aos="fade-right">Projects</h2>
-            <div class="project-grid project-grid-updated">
-
-                <!-- AI Operations Hub -->
-                <article class="project-card project-card-featured" data-aos="fade-up">
-                    <a class="project-thumb project-thumb-image" href="ai-operations-hub.html" aria-label="Explore AI Operations Hub project page">
-                        <img src="assets/project-previews/ai-operations-dashboard.png" alt="AI Operations Hub dashboard preview" loading="lazy">
-                        <span class="thumb-overlay"><span>FEATURED SYSTEM</span><b>EXPLORE PROJECT ↗</b></span>
-                    </a>
-                    <div class="project-card-copy">
-                        <div class="project-card-kicker">MULTI-AGENT AUTOMATION / RAG</div>
-                        <h3>AI Operations Hub</h3>
-                        <p>Multi-agent orchestration for document-grounded support, sales qualification, and human-reviewed escalation.</p>
-                        <div class="project-links">
-                            <a href="ai-operations-hub.html" aria-label="Open AI Operations Hub showcase"><i class="fas fa-arrow-up-right-from-square"></i> <span>CASE STUDY</span></a>
-                            <a href="https://github.com/AlyyanAhmed21/ai-operations-hub" target="_blank" rel="noopener noreferrer" aria-label="AI Operations Hub source code"><i class="fab fa-github"></i> <span>SOURCE</span></a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Restaurant Voice Agent -->
-                <article class="project-card" data-aos="fade-up" data-aos-delay="70">
-                    <a class="project-thumb project-thumb-image" href="restaurant-ai.html" aria-label="Explore Restaurant Voice Agent project page">
-                        <img src="assets/project-previews/ai-operations-workflow.png" alt="Automation workflow preview representing restaurant voice agent integrations" loading="lazy">
-                        <span class="thumb-overlay"><span>VOICE + WORKFLOWS</span><b>EXPLORE PROJECT ↗</b></span>
-                    </a>
-                    <div class="project-card-copy">
-                        <div class="project-card-kicker">VOICE AI / MCP / AUTOMATION</div>
-                        <h3>Restaurant Voice Agent</h3>
-                        <p>Conversational ordering connected to menu tools, restaurant operations, and supporting workflows.</p>
-                        <div class="project-links">
-                            <a href="restaurant-ai.html" aria-label="Open Restaurant Voice Agent showcase"><i class="fas fa-arrow-up-right-from-square"></i> <span>CASE STUDY</span></a>
-                            <a href="https://github.com/AlyyanAhmed21/restaurant-voice-agent" target="_blank" rel="noopener noreferrer" aria-label="Restaurant Voice Agent source code"><i class="fab fa-github"></i> <span>SOURCE</span></a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- DineFlow AI — WhatsApp restaurant ordering -->
-                <article class="project-card" data-aos="fade-up" data-aos-delay="120">
-                    <a class="project-thumb project-thumb-image" href="dineflow-whatsapp-ai.html" aria-label="Explore DineFlow AI WhatsApp ordering project page">
-                        <img src="assets/dineflow/whatsapp.png" alt="DineFlow AI WhatsApp restaurant ordering workflow" loading="lazy">
-                        <span class="thumb-overlay"><span>WHATSAPP / RESTAURANT AI</span><b>EXPLORE PROJECT ↗</b></span>
-                    </a>
-                    <div class="project-card-copy">
-                        <div class="project-card-kicker">WHATSAPP AI / N8N / GROQ</div>
-                        <h3>DineFlow AI</h3>
-                        <p>WhatsApp-first restaurant ordering with menu retrieval, conversation memory, deterministic pricing, order confirmation, and connected kitchen workflows.</p>
-                        <div class="project-links">
-                            <a href="dineflow-whatsapp-ai.html" aria-label="Open DineFlow AI showcase"><i class="fas fa-arrow-up-right-from-square"></i> <span>CASE STUDY</span></a>
-                            <a href="https://github.com/AlyyanAhmed21/dineflow-whatsapp-ai" target="_blank" rel="noopener noreferrer" aria-label="DineFlow AI source code"><i class="fab fa-github"></i> <span>SOURCE</span></a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- AI Voice Receptionist -->
-                <article class="project-card" data-aos="fade-up" data-aos-delay="140">
-                    <a class="project-thumb project-thumb-image voice-thumb" href="ai-voice-receptionist.html" aria-label="Explore AI Voice Receptionist project page">
-                        <div class="voice-card-visual" aria-hidden="true"><span class="voice-orbit orbit-one"></span><span class="voice-orbit orbit-two"></span><div class="voice-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>VOICE<br>→ ACTION</b></div>
-                        <span class="thumb-overlay"><span>CONVERSATIONAL AI</span><b>EXPLORE PROJECT ↗</b></span>
-                    </a>
-                    <div class="project-card-copy">
-                        <div class="project-card-kicker">LIVEKIT / N8N / TOOL CALLING</div>
-                        <h3>AI Voice Receptionist</h3>
-                        <p>Voice-first appointment assistant for checking availability, booking, lookup, rescheduling, and cancellation.</p>
-                        <div class="project-links">
-                            <a href="ai-voice-receptionist.html" aria-label="Open AI Voice Receptionist showcase"><i class="fas fa-arrow-up-right-from-square"></i> <span>CASE STUDY</span></a>
-                            <a href="https://github.com/AlyyanAhmed21/AI-Voice-Receptionist" target="_blank" rel="noopener noreferrer" aria-label="AI Voice Receptionist source code"><i class="fab fa-github"></i> <span>SOURCE</span></a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 1 -->
-                <div class="project-card" data-aos="fade-up">
-                    <a class="project-thumb" href="https://github.com/AlyyanAhmed21/End-to-End-Chest-Cancer-Classification-using-MLflow-and-DVC" target="_blank" rel="noopener noreferrer" aria-label="Open Chest Cancer MLOps on GitHub">
-                        <img src="imgs/1.png" alt="Chest Cancer MLOps project preview">
-                    </a>
-                    <h3>Chest Cancer MLOps</h3>
-                    <p>End-to-End CI/CD pipeline with MLflow & DVC. Containerized TensorFlow/Keras model via Docker
-                        achieving 93% accuracy.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/AlyyanAhmed21/End-to-End-Chest-Cancer-Classification-using-MLflow-and-DVC"
-                            target="_blank"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                    <a class="project-thumb" href="https://github.com/AlyyanAhmed21/portfolio" target="_blank" rel="noopener noreferrer" aria-label="Open AI-Powered Portfolio on GitHub">
-                        <img src="imgs/2.png" alt="AI-Powered Portfolio project preview">
-                    </a>
-                    <h3>AI-Powered Portfolio</h3>
-                    <p>Self-referential portfolio using LLM-3 and RAG pipelines for dynamic question-answering. Features
-                        FAISS vector search.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/AlyyanAhmed21/portfolio" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <a class="project-thumb" href="https://github.com/AlyyanAhmed21/Emotion-Recognition-MLOps" target="_blank" rel="noopener noreferrer" aria-label="Open Facial Emotion Recognition on GitHub">
-                        <img src="imgs/3.png" alt="Facial Emotion Recognition project preview">
-                    </a>
-                    <h3>Facial Emotion Recognition</h3>
-                    <p>Production-grade MLOps pipeline with ViT Transformers. Integrated DVC, MLflow, and GitHub
-                        Actions.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/AlyyanAhmed21/Emotion-Recognition-MLOps" target="_blank"><i
-                                class="fab fa-github"></i></a>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                    <a class="project-thumb" href="https://github.com/AlyyanAhmed21/Chest-X-ray-Pneumonia-Detection-with-ViT" target="_blank" rel="noopener noreferrer" aria-label="Open Pneumonia Detection (ViT) on GitHub">
-                        <img src="imgs/4.png" alt="Pneumonia Detection (ViT) project preview">
-                    </a>
-                    <h3>Pneumonia Detection (ViT)</h3>
-                    <p>Dual-model system with ResNet-50 and Vision Transformers. Deployed Gradio app with MongoDB
-                        integration.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/AlyyanAhmed21/Chest-X-ray-Pneumonia-Detection-with-ViT"
-                            target="_blank"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-
-                <div class="project-card" data-aos="fade-up">
-                    <a class="project-thumb" href="https://github.com/AlyyanAhmed21/Facial-Demographics-Analysis" target="_blank" rel="noopener noreferrer" aria-label="Open Facial Demographics Analysis on GitHub">
-                        <img src="imgs/5.png" alt="Facial Demographics Analysis project preview">
-                    </a>
-                    <h3>Facial Demographics Analysis</h3>
-                    <p>Multi-task model for Age, Gender, and Race classification using a shared EfficientNet backbone and MTCNN face detection with Streamlit UI.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/AlyyanAhmed21/Facial-Demographics-Analysis" target="_blank"><i
-                                class="fab fa-github"></i></a>
-                    </div>
-                </div>
-
-                <div class="project-card" data-aos="fade-up">
-                    <a class="project-thumb" href="https://github.com/AlyyanAhmed21/AI-Based-Smart-Cleaning-Bot" target="_blank" rel="noopener noreferrer" aria-label="Open Smart Cleaning Bot - FYP on GitHub">
-                        <img src="imgs/6.png" alt="Smart Cleaning Bot - FYP project preview">
-                    </a>
-                    <h3>Smart Cleaning Bot - FYP</h3>
-                    <p>An AI-powered autonomous cleaning robot with Raspberry Pi & Arduino, featuring trash detection, obstacle avoidance,
-                         and autonomous navigation. Simulated in Gazebo.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/AlyyanAhmed21/AI-Based-Smart-Cleaning-Bot" target="_blank"><i
-                                class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </div>
+  <main id="main">
+    <!-- ============ HERO: identity over the "latent landscape" (WebGL backdrop in js/backdrop.js) ============ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hud"><span class="hud-dot"></span>AI / ML Engineer · Islamabad, PK</p>
+          <h1 class="hero-name" id="hero-title">Alyyan<br><span>Ahmed</span></h1>
+          <p class="hero-line">I engineer AI systems that <em class="cycle" aria-hidden="true"><span>reason.</span><span>retrieve.</span><span>see.</span><span>act.</span></em><span class="sr-only">reason, retrieve, see and act.</span></p>
+          <ul class="focus" role="list" aria-label="Focus areas">
+            <li>AI / ML</li><li>Agentic systems</li><li>LLM applications</li><li>Automation</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+            <a class="text-link" href="assets/Alyyan_Ahmed_Resume.pdf" download="Alyyan_Ahmed_CV.pdf"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> CV</a>
+          </div>
         </div>
+
+      </div>
+      <div class="plot-cursor" aria-hidden="true"><span class="px"></span><span class="py"></span><span class="pchip">z = (0.00, 0.00)</span></div>
+      <p class="landscape-note" aria-hidden="true"><span></span>latent landscape · your cursor is the optimiser</p>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
     </section>
 
-    <!-- 6. CONTACT -->
-    <section id="contact">
-        <div class="contact-container" data-aos="zoom-in" data-aos-duration="1000">
-            <div class="contact-card">
-                <h2>Get In Touch</h2>
-                <p>My inbox is always open. Whether you have a question, a potential opportunity, or just want to say
-                    hi, feel free to reach out.</p>
-
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <i class="far fa-envelope"></i>
-                        <span>alyyanawan19@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone-alt"></i>
-                        <span>+92 318 5522312</span>
-                    </div>
-                </div>
-
-                <div class="contact-actions">
-                    <a href="https://linkedin.com/in/alyyan-ahmed-048268363/" target="_blank" class="linkedin-btn">
-                        Connect on LinkedIn
-                    </a>
-                </div>
-            </div>
+    <!-- ============ ABOUT: statement + spatial identity stack ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <p class="sec-label"><span>01</span> About</p>
+          <h2 id="about-title">AI that can<br>explain itself.</h2>
+          <p class="lead">AI/ML engineer taking systems end to end: models, agents and retrieval, then the APIs and workflows that run them.</p>
+          <ul class="tenets" role="list">
+            <li><b>Models propose, code decides</b><span>LLMs surface evidence · logic owns the decision</span></li>
+            <li><b>Ground every answer</b><span>Hybrid retrieval · page-level citations</span></li>
+            <li><b>Trace every run</b><span>Persisted jobs · idempotency · experiment tracking</span></li>
+          </ul>
         </div>
+
+        <div class="id-stack reveal" data-tilt aria-label="Profile summary">
+          <div class="id-card c-back">
+            <p class="id-k">Credentials</p>
+            <ul class="id-chips" role="list">
+              <li>Kaggle · Top 10% Churn</li><li>Kaggle · Top 12% Irrigation</li><li>MLOps Bootcamp</li><li>Generative AI</li><li>YOLO Object Detection</li>
+            </ul>
+          </div>
+          <div class="id-card c-mid">
+            <p class="id-k">Latest role</p>
+            <p class="id-v">AI Engineer · iOPTIME</p>
+            <p class="id-s">Multi-agent auditing · hybrid RAG · vLLM</p>
+          </div>
+          <div class="id-card c-front">
+            <span class="id-mark" aria-hidden="true">AA</span>
+            <div>
+              <p class="id-v">BS Artificial Intelligence</p>
+              <p class="id-s">Air University, Islamabad · 2021 – 2025</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="sec-label"><span>02</span> Experience</p>
+          <h2 id="exp-title">Where I've shipped.</h2>
+        </div>
+
+        <ol class="timeline" role="list">
+          <li class="job reveal">
+            <div class="job-when"><span>Oct 2025 – May 2026</span><span class="muted">Islamabad</span></div>
+            <article class="job-card card">
+              <header>
+                <h3>AI Engineer</h3>
+                <p class="job-org">iOPTIME Pvt Ltd</p>
+              </header>
+              <ul class="job-points">
+                <li>Architected and rebuilt <b>AuditX</b>, a production six-agent auditing platform on LangChain and LangGraph with hybrid RAG (vector + keyword) and page-level indexing, hosted on AWS.</li>
+                <li>Cut response latency from <b>8–10 s to 3–5 s</b> by migrating inference from Ollama to vLLM after benchmarking several LLMs on quality and latency. Documented failure modes in a co-authored SSRN preprint.</li>
+                <li>Shipped EV battery prediction models (XGBoost, LSTM, Bi-LSTM, PINNs) at <b>91% accuracy</b>, trained on 1,200+ synthetic records derived from 64 datasets.</li>
+                <li>Built FastAPI inference services with automated validation and diagnostic monitoring for a Ford-affiliated UK research team, removing manual analysis bottlenecks.</li>
+              </ul>
+              <ul class="chips" aria-label="Technologies">
+                <li class="chip">LangGraph</li><li class="chip">LangChain</li><li class="chip">Hybrid RAG</li><li class="chip">vLLM</li><li class="chip">AWS</li><li class="chip">PINNs</li><li class="chip">FastAPI</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="job reveal">
+            <div class="job-when"><span>Jun 2025 – Nov 2025</span><span class="muted">Islamabad</span></div>
+            <article class="job-card card">
+              <header>
+                <h3>AI &amp; Machine Learning Engineer</h3>
+                <p class="job-org">CSERA (Private) Limited</p>
+              </header>
+              <ul class="job-points">
+                <li>Improved object detection accuracy by <b>~12%</b> through YOLOv8 weight experiments, data augmentation and OpenCV preprocessing.</li>
+                <li>Built real-time computer vision inference systems with PyTorch, MLflow experiment tracking and FastAPI model serving.</li>
+              </ul>
+              <ul class="chips" aria-label="Technologies">
+                <li class="chip">YOLOv8</li><li class="chip">OpenCV</li><li class="chip">PyTorch</li><li class="chip">MLflow</li><li class="chip">FastAPI</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="job reveal">
+            <div class="job-when"><span>Jun 2024 – Sep 2024</span></div>
+            <article class="job-card card">
+              <header>
+                <h3>AI &amp; Web Development Intern</h3>
+                <p class="job-org">Digital Bytes SMC Pvt. Ltd.</p>
+              </header>
+              <ul class="job-points">
+                <li>Built end-to-end ML pipelines for a retail client (Gala Groceries), from preprocessing to deployment, and served live predictions through FastAPI and Flask APIs.</li>
+              </ul>
+              <ul class="chips" aria-label="Technologies">
+                <li class="chip">ML pipelines</li><li class="chip">FastAPI</li><li class="chip">Flask</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="job reveal">
+            <div class="job-when"><span>Jul 2023 – Sep 2023</span><span class="muted">Islamabad</span></div>
+            <article class="job-card card">
+              <header>
+                <h3>Machine Learning Intern</h3>
+                <p class="job-org">Air University</p>
+              </header>
+              <ul class="job-points">
+                <li>Built anomaly detection models on CICIDS network-traffic data, benchmarking accuracy across multiple ML algorithms to classify threat patterns.</li>
+              </ul>
+              <ul class="chips" aria-label="Technologies">
+                <li class="chip">Anomaly detection</li><li class="chip">scikit-learn</li><li class="chip">CICIDS</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Alyyan Ahmed | Architecting Intelligence</p>
+    <!-- ============ SKILLS & TECHNICAL STACK ============ -->
+    <section class="section band skills" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="sec-label"><span>03</span> Skills</p>
+          <h2 id="skills-title">Technical stack</h2>
+          <p class="sec-sub">Seven capability areas, mapped to where they sit in an AI system.</p>
         </div>
-    </footer>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="main.js"></script>
+        <ol class="pipeline reveal" role="list" aria-label="AI system pipeline stages">
+          <li data-stage="data"><span class="st-ico" aria-hidden="true"><i class="fa-solid fa-database"></i></span><span>Data</span></li>
+          <li data-stage="models"><span class="st-ico" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span><span>Models</span></li>
+          <li data-stage="retrieve"><span class="st-ico" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span><span>Retrieval</span></li>
+          <li data-stage="reason"><span class="st-ico" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span><span>Agents &amp; LLMs</span></li>
+          <li data-stage="orchestrate"><span class="st-ico" aria-hidden="true"><i class="fa-solid fa-shuffle"></i></span><span>Orchestration</span></li>
+          <li data-stage="serve"><span class="st-ico" aria-hidden="true"><i class="fa-solid fa-server"></i></span><span>Serving</span></li>
+        </ol>
 
+        <div class="capmap reveal">
+          <div class="cap-tabs" role="tablist" aria-label="Capability areas" aria-orientation="vertical">
+            <button role="tab" id="tab-agents" aria-controls="panel-agents" aria-selected="true" data-stages="reason orchestrate"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span><b>Agentic AI &amp; LLMs</b><small>LangGraph · MCP · vLLM</small></span></button>
+            <button role="tab" id="tab-rag" aria-controls="panel-rag" aria-selected="false" tabindex="-1" data-stages="data retrieve"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span><b>RAG &amp; retrieval</b><small>Hybrid search · ChromaDB · FAISS</small></span></button>
+            <button role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="false" tabindex="-1" data-stages="orchestrate serve"><i class="fa-solid fa-shuffle" aria-hidden="true"></i><span><b>Workflow automation</b><small>n8n · Make.com · Webhooks</small></span></button>
+            <button role="tab" id="tab-ml" aria-controls="panel-ml" aria-selected="false" tabindex="-1" data-stages="data models"><i class="fa-solid fa-brain" aria-hidden="true"></i><span><b>Machine &amp; deep learning</b><small>PyTorch · XGBoost · PINNs</small></span></button>
+            <button role="tab" id="tab-cv" aria-controls="panel-cv" aria-selected="false" tabindex="-1" data-stages="data models serve"><i class="fa-solid fa-eye" aria-hidden="true"></i><span><b>Computer vision</b><small>YOLOv8 · OpenCV · ViT</small></span></button>
+            <button role="tab" id="tab-backend" aria-controls="panel-backend" aria-selected="false" tabindex="-1" data-stages="data serve"><i class="fa-solid fa-code" aria-hidden="true"></i><span><b>Backend &amp; data</b><small>FastAPI · PostgreSQL · React</small></span></button>
+            <button role="tab" id="tab-mlops" aria-controls="panel-mlops" aria-selected="false" tabindex="-1" data-stages="models serve"><i class="fa-solid fa-gears" aria-hidden="true"></i><span><b>MLOps &amp; deployment</b><small>MLflow · DVC · Docker</small></span></button>
+          </div>
+
+          <div class="cap-panels">
+            <div class="cap-panel" role="tabpanel" id="panel-agents" aria-labelledby="tab-agents" tabindex="0">
+              <h3>Agentic AI &amp; LLMs</h3><p class="tagline">Multi-agent · tool calling · human-in-the-loop</p>
+              <p class="grp">Core</p><ul class="chips" role="list"><li class="chip accent">LangGraph</li><li class="chip accent">LangChain</li><li class="chip accent">Multi-agent systems</li><li class="chip accent">Tool calling</li><li class="chip accent">MCP</li></ul>
+              <p class="grp">Models &amp; serving</p><ul class="chips" role="list"><li class="chip">vLLM</li><li class="chip">Ollama</li><li class="chip">QLoRA</li><li class="chip">OpenAI</li><li class="chip">Gemini</li><li class="chip">Llama 3</li><li class="chip">LiveKit</li></ul>
+              <p class="grp">Used in</p><ul class="used" role="list"><li><a href="#experience">AuditX · iOPTIME</a></li><li><a href="ai-operations-hub.html">AI Operations Hub</a></li><li><a href="leadops-ai.html">LeadOps AI 2.0</a></li><li><a href="ai-voice-receptionist.html">Voice Receptionist</a></li></ul>
+            </div>
+            <div class="cap-panel" role="tabpanel" id="panel-rag" aria-labelledby="tab-rag" tabindex="0">
+              <h3>RAG &amp; retrieval</h3><p class="tagline">Answers that cite their source</p>
+              <p class="grp">Core</p><ul class="chips" role="list"><li class="chip accent">Hybrid RAG</li><li class="chip accent">Vector + keyword search</li><li class="chip accent">Page-level indexing</li><li class="chip accent">Citations</li></ul>
+              <p class="grp">Vector stores</p><ul class="chips" role="list"><li class="chip">ChromaDB</li><li class="chip">FAISS</li><li class="chip">Pinecone</li><li class="chip">Qdrant</li></ul>
+              <p class="grp">Used in</p><ul class="used" role="list"><li><a href="#experience">AuditX · iOPTIME</a></li><li><a href="ai-operations-hub.html">AI Operations Hub</a></li></ul>
+            </div>
+            <div class="cap-panel" role="tabpanel" id="panel-auto" aria-labelledby="tab-auto" tabindex="0">
+              <h3>Workflow automation</h3><p class="tagline">Orchestration that survives retries</p>
+              <p class="grp">Core</p><ul class="chips" role="list"><li class="chip accent">n8n</li><li class="chip accent">Webhooks</li><li class="chip accent">Idempotency keys</li><li class="chip accent">Persisted job state</li></ul>
+              <p class="grp">Integrations</p><ul class="chips" role="list"><li class="chip">Make.com</li><li class="chip">HubSpot API</li><li class="chip">WhatsApp · Green API</li><li class="chip">Discord</li><li class="chip">Google Sheets</li></ul>
+              <p class="grp">Used in</p><ul class="used" role="list"><li><a href="leadops-ai.html">LeadOps AI 2.0</a></li><li><a href="restaurant-ai.html">Restaurant Voice Agent</a></li><li><a href="dineflow-whatsapp-ai.html">DineFlow AI</a></li><li><a href="ai-operations-hub.html">AI Operations Hub</a></li></ul>
+            </div>
+            <div class="cap-panel" role="tabpanel" id="panel-ml" aria-labelledby="tab-ml" tabindex="0">
+              <h3>Machine &amp; deep learning</h3><p class="tagline">Tabular · time-series · physics-informed</p>
+              <p class="grp">Core</p><ul class="chips" role="list"><li class="chip accent">PyTorch</li><li class="chip accent">TensorFlow</li><li class="chip accent">scikit-learn</li><li class="chip accent">XGBoost</li></ul>
+              <p class="grp">Methods &amp; data</p><ul class="chips" role="list"><li class="chip">LightGBM</li><li class="chip">CatBoost</li><li class="chip">LSTM / Bi-LSTM</li><li class="chip">PINNs</li><li class="chip">Pandas</li><li class="chip">NumPy</li></ul>
+              <p class="grp">Used in</p><ul class="used" role="list"><li><a href="#experience">EV battery analytics · iOPTIME</a></li><li><a href="#about">Kaggle top 10% / 12%</a></li><li><a href="#experience">Anomaly detection · Air University</a></li></ul>
+            </div>
+            <div class="cap-panel" role="tabpanel" id="panel-cv" aria-labelledby="tab-cv" tabindex="0">
+              <h3>Computer vision</h3><p class="tagline">Detection · classification · OOD guards</p>
+              <p class="grp">Core</p><ul class="chips" role="list"><li class="chip accent">YOLOv5 / v8</li><li class="chip accent">OpenCV</li><li class="chip accent">Vision Transformers</li><li class="chip accent">ResNet-50</li></ul>
+              <p class="grp">Also</p><ul class="chips" role="list"><li class="chip">EfficientNet</li><li class="chip">MTCNN</li><li class="chip">Object detection</li><li class="chip">Image classification</li></ul>
+              <p class="grp">Used in</p><ul class="used" role="list"><li><a href="#experience">Real-time detection · CSERA</a></li><li><a href="#projects" data-goto="pneumonia">Pneumonia detection</a></li><li><a href="#projects" data-goto="emotion">Emotion recognition</a></li><li><a href="#projects" data-goto="demographics">Facial demographics</a></li></ul>
+            </div>
+            <div class="cap-panel" role="tabpanel" id="panel-backend" aria-labelledby="tab-backend" tabindex="0">
+              <h3>Backend &amp; data</h3><p class="tagline">Typed APIs · constrained schemas</p>
+              <p class="grp">Core</p><ul class="chips" role="list"><li class="chip accent">Python</li><li class="chip accent">FastAPI</li><li class="chip accent">PostgreSQL</li><li class="chip accent">Pydantic</li></ul>
+              <p class="grp">Also</p><ul class="chips" role="list"><li class="chip">SQLAlchemy</li><li class="chip">Alembic</li><li class="chip">Flask</li><li class="chip">MySQL</li><li class="chip">MongoDB</li><li class="chip">React</li><li class="chip">JavaScript</li><li class="chip">C++</li></ul>
+              <p class="grp">Used in</p><ul class="used" role="list"><li><a href="leadops-ai.html">LeadOps AI 2.0</a></li><li><a href="#experience">Inference services · iOPTIME</a></li><li><a href="#experience">Retail ML APIs · Digital Bytes</a></li></ul>
+            </div>
+            <div class="cap-panel" role="tabpanel" id="panel-mlops" aria-labelledby="tab-mlops" tabindex="0">
+              <h3>MLOps &amp; deployment</h3><p class="tagline">Versioned · tracked · containerised · tested</p>
+              <p class="grp">Core</p><ul class="chips" role="list"><li class="chip accent">MLflow</li><li class="chip accent">DVC</li><li class="chip accent">Docker</li><li class="chip accent">GitHub Actions</li></ul>
+              <p class="grp">Deploy &amp; test</p><ul class="chips" role="list"><li class="chip">AWS</li><li class="chip">Hugging Face Spaces</li><li class="chip">Gradio</li><li class="chip">Streamlit</li><li class="chip">pytest</li></ul>
+              <p class="grp">Used in</p><ul class="used" role="list"><li><a href="#experience">MLflow serving · CSERA</a></li><li><a href="#projects" data-goto="chest-cancer">Chest cancer MLOps</a></li><li><a href="leadops-ai.html">LeadOps · 63 tests</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS: spatial carousel ============ -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="proj-head reveal">
+          <div class="sec-head">
+            <p class="sec-label"><span>04</span> Projects</p>
+            <h2 id="projects-title">Selected work</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="agentic">Agentic &amp; LLM</button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="automation">Automation</button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="vision">Computer vision</button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="mlops">ML &amp; MLOps</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel reveal" aria-roledescription="carousel" aria-label="Projects">
+        <div class="car-track" tabindex="0" aria-label="Project cards. Use left and right arrow keys to move.">
+
+          <article class="slide" data-id="leadops" data-cats="agentic automation" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>LeadOps AI 2.0</span></div><div class="thumb"><img src="assets/Leadops2.0/screenshots/leads-management.png" width="1917" height="903" loading="lazy" alt="LeadOps leads view with AI scores and tiers for four synthetic leads"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">Agentic AI · Automation</p>
+              <h3><a class="slide-title" href="leadops-ai.html">LeadOps AI 2.0</a></h3>
+              <p class="slide-sum">Lead qualification where Gemini extracts BANT evidence and the backend computes the score and tier.</p>
+              <ul class="chips" role="list"><li class="chip">FastAPI</li><li class="chip">n8n</li><li class="chip">Gemini</li><li class="chip">PostgreSQL</li><li class="chip">React</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>63/63 backend tests · validated locally</p>
+              <div class="slide-links"><a class="btn btn-primary btn-sm" href="leadops-ai.html">Portfolio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="text-link" href="https://github.com/AlyyanAhmed21/leadops-ai-2.0" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Source</a></div>
+            </div>
+          </article>
+
+          <article class="slide" data-id="aiops" data-cats="agentic automation" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>AI Operations Hub</span></div><div class="thumb"><img src="assets/project-previews/ai-operations-dashboard.png" width="1715" height="788" loading="lazy" alt="AI Operations Hub system overview dashboard"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">Agentic AI · RAG</p>
+              <h3><a class="slide-title" href="ai-operations-hub.html">AI Operations Hub</a></h3>
+              <p class="slide-sum">Multi-agent hub that routes support, sales and escalation requests, with answers grounded in uploaded documents.</p>
+              <ul class="chips" role="list"><li class="chip">LangGraph</li><li class="chip">RAG</li><li class="chip">ChromaDB</li><li class="chip">FastAPI</li><li class="chip">Make.com</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Human approval before escalated actions</p>
+              <div class="slide-links"><a class="btn btn-primary btn-sm" href="ai-operations-hub.html">Portfolio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="text-link" href="https://github.com/AlyyanAhmed21/ai-operations-hub" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Source</a></div>
+            </div>
+          </article>
+
+          <article class="slide" data-id="restaurant" data-cats="agentic automation" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Restaurant Voice Agent</span></div><div class="thumb"><img src="assets/restaurant-ai/dashboard/1.png" width="1907" height="912" loading="lazy" alt="Restaurant owner dashboard with live orders"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">Voice AI · MCP</p>
+              <h3><a class="slide-title" href="restaurant-ai.html">Restaurant Voice Agent</a></h3>
+              <p class="slide-sum">Voice and WhatsApp ordering agents sharing one MCP tool layer, with menu validation and pricing outside the LLM.</p>
+              <ul class="chips" role="list"><li class="chip">LiveKit</li><li class="chip">MCP</li><li class="chip">n8n</li><li class="chip">Docker</li><li class="chip">Streamlit</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>14 n8n workflows · duplicate-safe orders</p>
+              <div class="slide-links"><a class="btn btn-primary btn-sm" href="restaurant-ai.html">Portfolio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="private-badge" href="#contact" title="This repository is private. Get in touch for a walkthrough or demo."><i class="fa-solid fa-lock" aria-hidden="true"></i> Private repo · demo on request</a></div>
+            </div>
+          </article>
+
+          <article class="slide" data-id="dineflow" data-cats="automation agentic" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>DineFlow AI</span></div><div class="thumb center"><img src="assets/dineflow/whatsapp.png" width="1417" height="671" loading="lazy" alt="DineFlow n8n WhatsApp ordering workflow"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">WhatsApp AI · Automation</p>
+              <h3><a class="slide-title" href="dineflow-whatsapp-ai.html">DineFlow AI</a></h3>
+              <p class="slide-sum">WhatsApp ordering with per-customer memory, menu retrieval and confirmed baskets routed to the kitchen.</p>
+              <ul class="chips" role="list"><li class="chip">n8n</li><li class="chip">Groq</li><li class="chip">Green API</li><li class="chip">Google Sheets</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Totals computed outside the LLM</p>
+              <div class="slide-links"><a class="btn btn-primary btn-sm" href="dineflow-whatsapp-ai.html">Portfolio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="private-badge" href="#contact" title="This repository is private. Get in touch for a walkthrough or demo."><i class="fa-solid fa-lock" aria-hidden="true"></i> Private repo · demo on request</a></div>
+            </div>
+          </article>
+
+          <article class="slide" data-id="voice" data-cats="agentic automation" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>AI Voice Receptionist</span></div><div class="thumb center"><img src="assets/AIVoiceReceptionist/1.png" width="1920" height="1080" loading="lazy" alt="n8n MCP tool layer for appointment actions"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">Conversational AI · Tool calling</p>
+              <h3><a class="slide-title" href="ai-voice-receptionist.html">AI Voice Receptionist</a></h3>
+              <p class="slide-sum">Voice agent that checks availability, books, finds, reschedules and cancels appointments through connected workflows.</p>
+              <ul class="chips" role="list"><li class="chip">LiveKit Agents</li><li class="chip">GPT-4o</li><li class="chip">n8n</li><li class="chip">MCP</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Appointment actions exposed as MCP tools</p>
+              <div class="slide-links"><a class="btn btn-primary btn-sm" href="ai-voice-receptionist.html">Portfolio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="text-link" href="https://github.com/AlyyanAhmed21/AI-Voice-Receptionist" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Source</a></div>
+            </div>
+          </article>
+
+          <article class="slide" data-id="pneumonia" data-cats="vision mlops" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Pneumonia Detection</span></div><div class="thumb center"><img src="imgs/4.png" width="1024" height="1024" loading="lazy" alt="Project cover for Chest X-ray Pneumonia Detection with ViT"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">Computer vision · Medical imaging</p>
+              <h3><a class="slide-title" href="https://github.com/AlyyanAhmed21/Chest-X-ray-Pneumonia-Detection-with-ViT" target="_blank" rel="noopener">Chest X-ray Pneumonia Detection</a></h3>
+              <p class="slide-sum">Two-stage pipeline: a ResNet-50 gatekeeper rejects non-chest images before a Vision Transformer classifies pneumonia.</p>
+              <ul class="chips" role="list"><li class="chip">ResNet-50</li><li class="chip">ViT</li><li class="chip">Hugging Face</li><li class="chip">Gradio</li><li class="chip">MongoDB</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Out-of-distribution guard cuts false positives</p>
+              <div class="slide-links"><a class="btn btn-primary btn-sm" href="https://github.com/AlyyanAhmed21/Chest-X-ray-Pneumonia-Detection-with-ViT" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a><a class="text-link" href="https://github.com/AlyyanAhmed21" target="_blank" rel="noopener">GitHub profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+
+          <article class="slide" data-id="chest-cancer" data-cats="vision mlops" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Chest Cancer MLOps</span></div><div class="thumb center"><img src="imgs/1.png" width="1024" height="1024" loading="lazy" alt="Project cover for Chest Cancer Classification MLOps"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">Computer vision · MLOps</p>
+              <h3><a class="slide-title" href="https://github.com/AlyyanAhmed21/End-to-End-Chest-Cancer-Classification-using-MLflow-and-DVC" target="_blank" rel="noopener">Chest Cancer Classification</a></h3>
+              <p class="slide-sum">End-to-end chest cancer image classifier with tracked experiments, versioned data and a containerised model.</p>
+              <ul class="chips" role="list"><li class="chip">TensorFlow</li><li class="chip">Keras</li><li class="chip">MLflow</li><li class="chip">DVC</li><li class="chip">Docker</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Reproducible pipeline with CI/CD</p>
+              <div class="slide-links"><a class="btn btn-primary btn-sm" href="https://github.com/AlyyanAhmed21/End-to-End-Chest-Cancer-Classification-using-MLflow-and-DVC" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a><a class="text-link" href="https://github.com/AlyyanAhmed21" target="_blank" rel="noopener">GitHub profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+
+          <article class="slide" data-id="emotion" data-cats="vision mlops" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Facial Emotion Recognition</span></div><div class="thumb center"><img src="imgs/3.png" width="1024" height="1024" loading="lazy" alt="Project cover for Facial Emotion Recognition"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">Computer vision · MLOps</p>
+              <h3><a class="slide-title" href="https://github.com/AlyyanAhmed21/Emotion-Recognition-MLOps" target="_blank" rel="noopener">Facial Emotion Recognition</a></h3>
+              <p class="slide-sum">Vision Transformer emotion classifier inside a reproducible pipeline with data versioning and automated workflows.</p>
+              <ul class="chips" role="list"><li class="chip">ViT</li><li class="chip">DVC</li><li class="chip">MLflow</li><li class="chip">GitHub Actions</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Pipeline automated with GitHub Actions</p>
+              <div class="slide-links"><a class="btn btn-primary btn-sm" href="https://github.com/AlyyanAhmed21/Emotion-Recognition-MLOps" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a><a class="text-link" href="https://github.com/AlyyanAhmed21" target="_blank" rel="noopener">GitHub profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+
+          <article class="slide" data-id="demographics" data-cats="vision" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Facial Demographics</span></div><div class="thumb center"><img src="imgs/5.png" width="1024" height="1024" loading="lazy" alt="Project cover for Facial Demographics Analysis"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">Computer vision · Multi-task learning</p>
+              <h3><a class="slide-title" href="#contact" title="Private repository. Get in touch for a demo.">Facial Demographics Analysis</a></h3>
+              <p class="slide-sum">Age, gender and race prediction from one shared backbone, with face detection and an interactive UI.</p>
+              <ul class="chips" role="list"><li class="chip">EfficientNet</li><li class="chip">MTCNN</li><li class="chip">Multi-task learning</li><li class="chip">Streamlit</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Three tasks · one shared backbone</p>
+              <div class="slide-links"><a class="private-badge" href="#contact" title="This repository is private. Get in touch for a walkthrough or demo."><i class="fa-solid fa-lock" aria-hidden="true"></i> Private repo · demo on request</a></div>
+            </div>
+          </article>
+
+          <article class="slide" data-id="cleaning-bot" data-cats="vision" role="group" aria-roledescription="slide">
+            <div class="slide-media"><div class="plate"><div class="plate-bar" aria-hidden="true"><i></i><i></i><i></i><span>Smart Cleaning Bot</span></div><div class="thumb center"><img src="imgs/6.png" width="1024" height="1024" loading="lazy" alt="Project cover for the AI-based Smart Cleaning Bot final-year project"></div></div></div>
+            <div class="slide-body">
+              <p class="slide-cat">Robotics · Computer vision · FYP</p>
+              <h3><a class="slide-title" href="https://github.com/AlyyanAhmed21/AI-Based-Smart-Cleaning-Bot" target="_blank" rel="noopener">Smart Cleaning Bot</a></h3>
+              <p class="slide-sum">Autonomous cleaning robot with trash detection, obstacle avoidance and autonomous navigation on Raspberry Pi and Arduino.</p>
+              <ul class="chips" role="list"><li class="chip">Raspberry Pi</li><li class="chip">Arduino</li><li class="chip">Object detection</li><li class="chip">Gazebo</li></ul>
+              <p class="slide-fact"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Final-year project · simulated in Gazebo</p>
+              <div class="slide-links"><a class="btn btn-primary btn-sm" href="https://github.com/AlyyanAhmed21/AI-Based-Smart-Cleaning-Bot" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Repository</a><a class="text-link" href="https://github.com/AlyyanAhmed21" target="_blank" rel="noopener">GitHub profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="car-controls wrap">
+          <button type="button" class="car-btn" data-car="prev" aria-label="Previous project"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+          <div class="car-dots" role="group" aria-label="Choose project"></div>
+          <p class="car-count" aria-live="polite"><b>01</b> / 10</p>
+          <button type="button" class="car-btn" data-car="next" aria-label="Next project"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <div class="contact-main">
+            <p class="sec-label"><span>05</span> Contact</p>
+            <h2 id="contact-title">Let's build something reliable.</h2>
+            <p class="lead">I'm open to AI engineering roles and to collaborating on agentic systems, LLM applications and automation. The fastest way to reach me is email.</p>
+            <ul class="contact-list" role="list">
+              <li><a href="mailto:alyyanawan19@gmail.com"><span class="ci" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span><span><small>Email</small>alyyanawan19@gmail.com</span></a></li>
+              <li><a href="tel:+923185522312"><span class="ci" aria-hidden="true"><i class="fa-solid fa-phone"></i></span><span><small>Phone</small>+92 318 552 2312</span></a></li>
+              <li><a href="https://linkedin.com/in/alyyan-ahmed-048268363/" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><i class="fa-brands fa-linkedin-in"></i></span><span><small>LinkedIn</small>alyyan-ahmed</span></a></li>
+              <li><a href="https://github.com/AlyyanAhmed21" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><i class="fa-brands fa-github"></i></span><span><small>GitHub</small>AlyyanAhmed21</span></a></li>
+            </ul>
+          </div>
+          <aside class="cv-card" aria-labelledby="cv-title">
+            <span class="cv-icon" aria-hidden="true"><i class="fa-regular fa-file-pdf"></i></span>
+            <h3 id="cv-title">Curriculum vitae</h3>
+            <p class="small">One page: experience, skills, selected projects and certifications. PDF.</p>
+            <div class="cv-actions">
+              <a class="btn btn-primary" href="assets/Alyyan_Ahmed_Resume.pdf" download="Alyyan_Ahmed_CV.pdf"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Download CV</a>
+              <a class="btn btn-ghost" href="assets/Alyyan_Ahmed_Resume.pdf" target="_blank" rel="noopener">View in browser <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+            <p class="small muted">Islamabad, Pakistan · PKT (UTC+5)</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Alyyan Ahmed · AI / ML Engineer</p>
+      <ul class="footer-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="leadops-ai.html">LeadOps portfolio</a></li>
+        <li><a href="assets/Alyyan_Ahmed_Resume.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li><a href="https://github.com/AlyyanAhmed21" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="#top">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/backdrop.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="main.js" defer></script>
 </body>
-
 </html>
